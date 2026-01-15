@@ -1,0 +1,125 @@
+/* Variables */
+$primary: #2563eb;
+$bg-card: #ffffff;
+$text-dark: #1e293b;
+$text-light: #64748b;
+$border-radius: 12px;
+$shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+
+.dashboard-content {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 30px;
+
+  .card {
+    background: $bg-card;
+    padding: 24px;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+
+    &:hover { transform: translateY(-3px); }
+
+    .info {
+      h3 { font-size: 26px; font-weight: 700; color: $text-dark; margin-bottom: 4px; small { font-size: 16px; color: $text-light; } }
+      p { color: $text-light; font-size: 14px; margin: 0; }
+    }
+    
+    .icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+
+    &.blue .icon { background: #eff6ff; color: #3b82f6; }
+    &.green .icon { background: #f0fdf4; color: #22c55e; }
+    &.orange .icon { background: #fff7ed; color: #f97316; }
+    &.red .icon { background: #fef2f2; color: #ef4444; }
+  }
+}
+
+/* --- 2. Main Layout (Left Big, Right Small) --- */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  
+  @media (max-width: 1024px) { grid-template-columns: 1fr; }
+}
+
+.section-card {
+  background: $bg-card;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 24px;
+  margin-bottom: 24px;
+
+  .header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    h3 { font-size: 18px; font-weight: 600; color: $text-dark; margin: 0; }
+    .btn-link { background: none; border: none; color: $primary; font-weight: 500; cursor: pointer; }
+    .count-badge { background: #fee2e2; color: #dc2626; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+  }
+}
+
+/* --- 3. Table Styling --- */
+table {
+  width: 100%; border-collapse: collapse;
+  th { text-align: left; padding: 12px; color: $text-light; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+  td { padding: 16px 12px; border-top: 1px solid #f1f5f9; font-size: 14px; color: $text-dark; vertical-align: middle; }
+  .amount { font-weight: 600; font-family: monospace; }
+  .empty-state { text-align: center; color: $text-light; padding: 30px; }
+
+  .badge {
+    padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block;
+    &.success { background: #dcfce7; color: #15803d; }
+    &.warning { background: #ffedd5; color: #c2410c; }
+    &.danger { background: #fee2e2; color: #b91c1c; }
+    &.info { background: #dbeafe; color: #1d4ed8; }
+    &.primary { background: #f1f5f9; color: #475569; }
+  }
+}
+
+/* --- 4. Side Widgets --- */
+.actions .buttons-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  .btn-action {
+    padding: 16px; border: none; border-radius: 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; transition: all 0.2s;
+    
+    i { font-size: 22px; }
+    &.primary { background: $primary; color: white; &:hover { background: darken($primary, 8%); } }
+    &.secondary { background: #f8fafc; color: $text-dark; border: 1px solid #e2e8f0; &:hover { background: #f1f5f9; } }
+  }
+}
+
+.stock-alert .stock-list {
+  display: flex; flex-direction: column; gap: 12px;
+  .stock-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid transparent;
+    
+    &:hover { border-color: #e2e8f0; background: #fff; }
+
+    .item-info {
+      display: flex; flex-direction: column;
+      .name { font-weight: 600; font-size: 14px; color: $text-dark; }
+      .sku { font-size: 11px; color: $text-light; margin-top: 2px; }
+    }
+    .qty-badge {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+      &.critical { background: #fee2e2; color: #b91c1c; }
+    }
+  }
+  .empty-stock { text-align: center; color: #15803d; padding: 20px; i { font-size: 24px; margin-bottom: 5px; display: block; } }
+}

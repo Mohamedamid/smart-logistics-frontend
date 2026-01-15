@@ -1,0 +1,68 @@
+<div class="page-container">
+  
+  <div class="page-header">
+    <div class="header-title">
+      <h2>🏭 État du Stock</h2>
+      <p>Suivi global par Entrepôt ({{ inventories.length }} enregistrements)</p>
+    </div>
+    <button class="btn-primary" (click)="openCreateModal()">
+      <i class='bx bx-plus'></i> Initialiser Stock
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <i class='bx bx-loader-alt bx-spin'></i> Chargement...
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Produit</th>
+          <th>Entrepôt</th>
+          <th>En Main (Physique)</th>
+          <th>Réservé</th>
+          <th>Disponible (Vente)</th>
+          <th>Dernière MAJ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of inventories">
+          <td><span class="id-badge">#{{ item.id }}</span></td>
+          
+          <td>
+            <div class="info-group">
+              <span class="main-text">{{ item.product?.name }}</span>
+              <span class="sub-text">{{ item.product?.sku }}</span>
+            </div>
+          </td>
+
+          <td>
+            <span class="badge warehouse">
+              <i class='bx bx-building'></i> {{ item.warehouse?.name }}
+            </span>
+          </td>
+
+          <td class="qty-hand">{{ item.quantityOnHand }}</td>
+          <td class="qty-res">{{ item.quantityReserved }}</td>
+
+          <td>
+            <span class="badge available" 
+                  [class.low]="(item.quantityOnHand - item.quantityReserved) < 10"
+                  [class.out]="(item.quantityOnHand - item.quantityReserved) <= 0">
+              {{ item.quantityOnHand - item.quantityReserved }}
+            </span>
+          </td>
+
+          <td class="date">{{ item.lastUpdatedAt | date:'dd/MM/yyyy HH:mm' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="inventories.length === 0" class="empty-state">
+      <i class='bx bx-cube'></i>
+      <p>Aucun stock disponible.</p>
+    </div>
+  </div>
+</div>

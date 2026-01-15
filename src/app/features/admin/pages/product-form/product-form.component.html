@@ -1,0 +1,64 @@
+<div class="form-container">
+  
+  <div class="form-header">
+    <h2>
+      <i class='bx' [ngClass]="isEditMode ? 'bx-edit' : 'bx-plus-circle'"></i>
+      {{ isEditMode ? 'Modifier le Produit' : 'Nouveau Produit' }}
+    </h2>
+    <button class="btn-back" routerLink="/admin/products">
+      <i class='bx bx-arrow-back'></i> Retour
+    </button>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class='bx bx-error-circle'></i> {{ errorMessage }}
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Nom du Produit</label>
+          <input type="text" formControlName="name" placeholder="Ex: iPhone 15 Pro">
+          <small class="error" *ngIf="productForm.get('name')?.touched && productForm.get('name')?.invalid">
+            Le nom est requis (min 3 caractères).
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>SKU (Référence)</label>
+          <input type="text" formControlName="sku" placeholder="Ex: IPH-15-PRO">
+          <small class="error" *ngIf="productForm.get('sku')?.touched && productForm.get('sku')?.invalid">
+            Le SKU est obligatoire.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select formControlName="category">
+            <option value="" disabled>Sélectionner...</option>
+            <option value="Electronics">Électronique</option>
+            <option value="Furniture">Meubles</option>
+            <option value="Clothing">Vêtements</option>
+            <option value="Books">Livres</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Prix (DH)</label>
+          <input type="number" formControlName="price" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/admin/products">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="productForm.invalid || isLoading">
+          <i class='bx' [ngClass]="isLoading ? 'bx-loader-alt bx-spin' : 'bx-save'"></i>
+          {{ isLoading ? 'Enregistrement...' : (isEditMode ? 'Mettre à jour' : 'Ajouter le produit') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="page-container">
+  
+  <div class="page-header">
+    <div class="header-title">
+      <h2>🏭 Gestion des Entrepôts</h2>
+      <p>Configurez vos lieux de stockage ({{ warehouses.length }})</p>
+    </div>
+    <button class="btn-primary" (click)="openModal()">
+      <i class='bx bx-plus'></i> Ajouter Entrepôt
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <i class='bx bx-loader-alt bx-spin'></i> Chargement...
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Code</th>
+          <th>Nom de l'entrepôt</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let wh of warehouses">
+          <td><span class="id-badge">#{{ wh.id }}</span></td>
+          
+          <td>
+            <span class="badge code">{{ wh.code }}</span>
+          </td>
+          
+          <td style="font-weight: 500; color: #1e293b;">
+            {{ wh.name }}
+          </td>
+          
+          <td class="actions text-right">
+            <button class="btn-icon edit" (click)="openModal(wh)" title="Modifier">
+              <i class='bx bx-edit'></i>
+            </button>
+            <button class="btn-icon delete" (click)="deleteWarehouse(wh.id!)" title="Supprimer">
+              <i class='bx bx-trash'></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="warehouses.length === 0" class="empty-state">
+      <i class='bx bx-buildings'></i>
+      <p>Aucun entrepôt configuré.</p>
+    </div>
+  </div>
+</div>

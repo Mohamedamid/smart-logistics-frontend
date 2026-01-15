@@ -1,0 +1,52 @@
+$primary: #2563eb;
+$bg-white: #ffffff;
+$border: #e2e8f0;
+$text: #1e293b;
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.form-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+  h2 { font-size: 24px; color: $text; display: flex; align-items: center; gap: 10px; }
+  .btn-back { background: none; border: 1px solid $border; padding: 8px 16px; border-radius: 8px; cursor: pointer; color: #64748b; display: flex; align-items: center; gap: 6px; &:hover { background: #f1f5f9; } }
+}
+
+.card {
+  background: $bg-white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+  .full-width { grid-column: 1 / -1; }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  label { display: block; margin-bottom: 8px; font-weight: 500; color: $text; font-size: 14px; }
+  input, select {
+    width: 100%; padding: 12px; border: 1px solid $border; border-radius: 8px; font-size: 14px; outline: none; transition: 0.2s;
+    &:focus { border-color: $primary; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+  }
+  .error { color: #ef4444; font-size: 12px; margin-top: 5px; display: block; }
+}
+
+.alert-error {
+  background: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+
+.form-actions {
+  display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px; padding-top: 20px; border-top: 1px solid #f1f5f9;
+  
+  button { padding: 12px 24px; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; }
+  .btn-cancel { background: #f1f5f9; color: #64748b; &:hover { background: #e2e8f0; } }
+  .btn-submit { 
+    background: $primary; color: white; 
+    &:hover { background: darken($primary, 8%); }
+    &:disabled { background: #93c5fd; cursor: not-allowed; }
+  }
+}

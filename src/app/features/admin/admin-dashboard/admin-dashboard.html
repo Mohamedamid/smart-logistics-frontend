@@ -1,0 +1,90 @@
+<div class="dashboard-content">
+  
+  <div class="stats-grid">
+    <div class="card" *ngFor="let stat of statsDisplay" [ngClass]="stat.color">
+      <div class="info">
+        <h3 *ngIf="!stat.isMoney">{{ stat.value }}</h3>
+        <h3 *ngIf="stat.isMoney">{{ stat.value | number:'1.2-2' }} <small>DH</small></h3>
+        <p>{{ stat.title }}</p>
+      </div>
+      <div class="icon">
+        <i class='bx' [ngClass]="stat.icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    
+    <div class="main-column">
+      <div class="section-card recent-orders">
+        <div class="header">
+          <h3>📦 Dernières Commandes</h3>
+          <button class="btn-link" routerLink="/admin/orders">Tout voir</button>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Montant</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td><strong>{{ order.clientName }}</strong></td>
+              <td>{{ order.date | date:'dd/MM HH:mm' }}</td>
+              <td class="amount">{{ order.amount | number:'1.2-2' }} DH</td>
+              <td>
+                <span class="badge" [ngClass]="order.statusClass">{{ order.status }}</span>
+              </td>
+            </tr>
+            <tr *ngIf="recentOrders.length === 0">
+              <td colspan="4" class="empty-state">Aucune commande récente.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-column">
+      
+      <div class="section-card actions">
+        <h3>⚡ Actions Rapides</h3>
+        <div class="buttons-grid">
+          <button class="btn-action primary" routerLink="/admin/products">
+            <i class='bx bx-plus'></i> Produit
+          </button>
+          <button class="btn-action secondary" routerLink="/admin/orders">
+            <i class='bx bx-list-ul'></i> Commandes
+          </button>
+        </div>
+      </div>
+
+      <div class="section-card stock-alert">
+        <div class="header">
+          <h3>⚠️ Alerte Stock</h3>
+          <span class="count-badge" *ngIf="lowStockProducts.length > 0">{{ lowStockProducts.length }}</span>
+        </div>
+        
+        <div class="stock-list">
+          <div class="stock-item" *ngFor="let item of lowStockProducts">
+            <div class="item-info">
+              <span class="name">{{ item.name }}</span>
+              <span class="sku">SKU: {{ item.sku }}</span>
+            </div>
+            <div class="qty-badge critical">
+              {{ item.quantity }} restants
+            </div>
+          </div>
+
+          <div *ngIf="lowStockProducts.length === 0" class="empty-stock">
+            <i class='bx bx-check-circle'></i> Tout est bon !
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

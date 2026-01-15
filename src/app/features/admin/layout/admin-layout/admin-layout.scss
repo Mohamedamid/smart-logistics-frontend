@@ -1,0 +1,26 @@
+.admin-container {
+  display: flex; /* هذا هو السر باش يجيو جنب جنب */
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar-container {
+  width: 260px; /* العرض ديال Sidebar */
+  flex-shrink: 0; /* باش ما تصغارش */
+  background-color: #1e293b;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1; /* كياخد المساحة الباقية كاملة */
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f4f6;
+  width: calc(100% - 260px); 
+}
+
+.page-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
