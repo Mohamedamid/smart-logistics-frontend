@@ -1,0 +1,199 @@
+<!-- <div class="form-page">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h2><i class="bx bx-cart-add"></i> Nouvelle Commande</h2>
+      <button class="btn-secondary" routerLink="/admin/orders">
+        <i class="bx bx-arrow-back"></i> Retour
+      </button>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+        <div class="section-split">
+          <div class="section-left">
+            <h3><i class="bx bx-user"></i> Client</h3>
+          </div>
+
+          <div class="section-right">
+            <div class="form-group">
+              <label class="small-label">CLIENT</label>
+              <select formControlName="clientId" class="form-control">
+                <option value="" disabled selected>-- Sélectionner un client --</option>
+                <option *ngFor="let client of clients" [value]="client.id">
+                  {{ client.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-split">
+          <div class="section-left">
+            <h3><i class="bx bx-package"></i> Produits</h3>
+          </div>
+
+          <div class="section-right">
+            <div class="table-container">
+              <div class="table-header">
+                <div class="th-prod">PRODUIT</div>
+                <div class="th-qty">QUANTITÉ</div>
+                <div class="th-act">ACTION</div>
+              </div>
+
+              <div formArrayName="orderLines" class="table-body">
+                <div
+                  *ngFor="let line of orderLines.controls; let i = index"
+                  [formGroupName]="i"
+                  class="table-row"
+                >
+                  <div class="td-prod">
+                    <select formControlName="productId" class="form-control">
+                      <option value="" disabled>Choisir...</option>
+                      <option *ngFor="let p of products" [value]="p.id">
+                        {{ p.name }} ({{ p.price }} DH)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="td-qty">
+                    <input
+                      type="number"
+                      formControlName="quantity"
+                      class="form-control"
+                      min="1"
+                      placeholder="1"
+                    />
+                  </div>
+
+                  <div class="td-act">
+                    <button
+                      type="button"
+                      class="btn-icon delete"
+                      (click)="removeProductLine(i)"
+                      *ngIf="orderLines.length > 1"
+                    >
+                      <i class="bx bx-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-footer">
+            <button type="button" class="btn-add-line" (click)="addProductLine()">
+              <i class="bx bx-plus"></i> Ajouter Ligne
+            </button>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-cancel" routerLink="/admin/orders">Annuler</button>
+          <button type="submit" class="btn-validate" [disabled]="orderForm.invalid || isLoading">
+            <i class="bx bx-check"></i> Valider Commande
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> -->
+
+<div class="form-page">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h2><i class="bx bx-cart-add"></i> Nouvelle Commande</h2>
+      <button class="btn-secondary" routerLink="/admin/orders">
+        <i class="bx bx-arrow-back"></i> Retour
+      </button>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+        <div class="section-split">
+          <div class="section-left">
+            <h3><i class="bx bx-user"></i> Client</h3>
+          </div>
+          <div class="section-right">
+            <div class="form-group">
+              <label class="small-label">CLIENT</label>
+              <select formControlName="clientId" class="form-control custom-select">
+                <option [ngValue]="null" disabled selected class="placeholder-option">
+                  -- Sélectionner un client --
+                </option>
+                <option *ngFor="let client of clients" [value]="client.id">
+                  {{ client.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-split">
+          <div class="section-left">
+            <h3><i class="bx bx-package"></i> Produits</h3>
+          </div>
+
+          <div class="section-right">
+            <div class="table-container">
+              <div class="table-header">
+                <div class="th-prod">PRODUIT</div>
+                <div class="th-qty">QUANTITÉ</div>
+                <div class="th-act">ACTION</div>
+              </div>
+
+              <div formArrayName="orderLines" class="table-body">
+                <div
+                  *ngFor="let line of orderLines.controls; let i = index"
+                  [formGroupName]="i"
+                  class="table-row"
+                >
+                  <div class="td-prod">
+                    <select formControlName="productId" class="form-control">
+                      <option value="" disabled>Choisir un produit...</option>
+                      <option *ngFor="let p of products" [value]="p.id">
+                        {{ p.name }} ({{ p.price }} DH)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="td-qty">
+                    <input
+                      type="number"
+                      formControlName="quantity"
+                      class="form-control"
+                      min="1"
+                      placeholder="1"
+                    />
+                  </div>
+
+                  <div class="td-act">
+                    <button
+                      type="button"
+                      class="btn-icon delete"
+                      (click)="removeProductLine(i)"
+                      *ngIf="orderLines.length > 1"
+                    >
+                      <i class="bx bx-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-footer">
+                <button type="button" class="btn-add-line" (click)="addProductLine()">
+                  <i class="bx bx-plus"></i> Ajouter Ligne
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-cancel" routerLink="/admin/orders">Annuler</button>
+          <button type="submit" class="btn-validate" [disabled]="orderForm.invalid || isLoading">
+            <i class="bx bx-check"></i> Valider Commande
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

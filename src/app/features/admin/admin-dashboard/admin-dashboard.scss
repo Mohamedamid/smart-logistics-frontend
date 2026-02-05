@@ -1,125 +1,240 @@
-/* Variables */
-$primary: #2563eb;
-$bg-card: #ffffff;
-$text-dark: #1e293b;
-$text-light: #64748b;
-$border-radius: 12px;
-$shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond très sombre (Dark Slate)
+$bg-card: #1e293b;       // Fond des cartes (Lighter Slate)
+$text-main: #f8fafc;     // Blanc cassé
+$text-muted: #94a3b8;    // Gris
+$border: #334155;        // Bordures discrètes
 
-.dashboard-content {
-  padding: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
+// Couleurs Néons
+$blue: #3b82f6;
+$green: #10b981;
+$purple: #8b5cf6;
+$orange: #f59e0b;
+$red: #ef4444;
+
+@mixin card-style {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
 }
 
+.dashboard-content {
+  padding-inline: 2rem;
+  background-color: $bg-body;
+  // min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: $text-main;
+}
+
+/* --- 1. STATS GRID (NEON CARDS) --- */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 24px;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 
-  .card {
-    background: $bg-card;
+  .stat-card {
+    @include card-style;
     padding: 24px;
-    border-radius: $border-radius;
-    box-shadow: $shadow;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
 
-    &:hover { transform: translateY(-3px); }
+    &:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
 
     .info {
-      h3 { font-size: 26px; font-weight: 700; color: $text-dark; margin-bottom: 4px; small { font-size: 16px; color: $text-light; } }
-      p { color: $text-light; font-size: 14px; margin: 0; }
-    }
-    
-    .icon {
-      width: 50px; height: 50px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      z-index: 2;
+      h3 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -1px;
+        small { font-size: 1rem; color: $text-muted; font-weight: 400; }
+      }
+      p { margin: 5px 0 0; color: $text-muted; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
     }
 
-    &.blue .icon { background: #eff6ff; color: #3b82f6; }
-    &.green .icon { background: #f0fdf4; color: #22c55e; }
-    &.orange .icon { background: #fff7ed; color: #f97316; }
-    &.red .icon { background: #fef2f2; color: #ef4444; }
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 2;
+    }
+
+    // Glow Effect (Lumière d'ambiance)
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.2;
+      z-index: 1;
+    }
+
+    // Couleurs Spécifiques
+    &.blue { 
+      .icon-box { background: rgba($blue, 0.15); color: $blue; }
+      &::before { background: $blue; }
+      h3 { color: $blue; } // Chiffre coloré
+    }
+    &.green { 
+      .icon-box { background: rgba($green, 0.15); color: $green; }
+      &::before { background: $green; }
+      h3 { color: $green; }
+    }
+    &.orange { 
+      .icon-box { background: rgba($orange, 0.15); color: $orange; }
+      &::before { background: $orange; }
+      h3 { color: $orange; }
+    }
+    &.red { 
+      .icon-box { background: rgba($red, 0.15); color: $red; }
+      &::before { background: $red; }
+      h3 { color: $red; }
+    }
   }
 }
 
-/* --- 2. Main Layout (Left Big, Right Small) --- */
+/* --- 2. GRID LAYOUT --- */
 .content-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2.5fr 1fr;
   gap: 24px;
   
-  @media (max-width: 1024px) { grid-template-columns: 1fr; }
+  @media (max-width: 1100px) { grid-template-columns: 1fr; }
 }
 
 .section-card {
-  background: $bg-card;
-  border-radius: $border-radius;
-  box-shadow: $shadow;
-  padding: 24px;
-  margin-bottom: 24px;
+  @include card-style;
+  display: flex;
+  flex-direction: column;
 
   .header {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
-    h3 { font-size: 18px; font-weight: 600; color: $text-dark; margin: 0; }
-    .btn-link { background: none; border: none; color: $primary; font-weight: 500; cursor: pointer; }
-    .count-badge { background: #fee2e2; color: #dc2626; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
-  }
-}
+    padding: 20px 24px;
+    border-bottom: 1px solid $border;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-/* --- 3. Table Styling --- */
-table {
-  width: 100%; border-collapse: collapse;
-  th { text-align: left; padding: 12px; color: $text-light; font-size: 12px; font-weight: 600; text-transform: uppercase; }
-  td { padding: 16px 12px; border-top: 1px solid #f1f5f9; font-size: 14px; color: $text-dark; vertical-align: middle; }
-  .amount { font-weight: 600; font-family: monospace; }
-  .empty-state { text-align: center; color: $text-light; padding: 30px; }
-
-  .badge {
-    padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block;
-    &.success { background: #dcfce7; color: #15803d; }
-    &.warning { background: #ffedd5; color: #c2410c; }
-    &.danger { background: #fee2e2; color: #b91c1c; }
-    &.info { background: #dbeafe; color: #1d4ed8; }
-    &.primary { background: #f1f5f9; color: #475569; }
-  }
-}
-
-/* --- 4. Side Widgets --- */
-.actions .buttons-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  .btn-action {
-    padding: 16px; border: none; border-radius: 10px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    font-size: 13px; font-weight: 500; transition: all 0.2s;
+    h3 { margin: 0; font-size: 1.1rem; color: $text-main; }
     
-    i { font-size: 22px; }
-    &.primary { background: $primary; color: white; &:hover { background: darken($primary, 8%); } }
-    &.secondary { background: #f8fafc; color: $text-dark; border: 1px solid #e2e8f0; &:hover { background: #f1f5f9; } }
+    .btn-link {
+      background: none; border: none; color: $blue; cursor: pointer; font-weight: 600;
+      &:hover { color: lighten($blue, 10%); text-decoration: underline; }
+    }
   }
 }
 
-.stock-alert .stock-list {
-  display: flex; flex-direction: column; gap: 12px;
+/* --- 3. DARK TABLE --- */
+.table-responsive { width: 100%; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead th {
+    text-align: left;
+    padding: 16px 24px;
+    color: $text-muted;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid $border;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+    
+    &:hover { background: rgba(255,255,255,0.02); }
+    &:last-child { border-bottom: none; }
+
+    td {
+      padding: 16px 24px;
+      color: $text-main;
+      font-size: 0.9rem;
+      
+      &.amount { font-family: 'Courier New', monospace; font-weight: 700; color: $text-main; }
+    }
+  }
+}
+
+/* --- BADGES --- */
+.status-badge {
+  padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  &.success { background: rgba($green, 0.2); color: $green; border: 1px solid rgba($green, 0.3); }
+  &.warning { background: rgba($orange, 0.2); color: $orange; border: 1px solid rgba($orange, 0.3); }
+  &.danger { background: rgba($red, 0.2); color: $red; border: 1px solid rgba($red, 0.3); }
+  &.info { background: rgba($blue, 0.2); color: $blue; border: 1px solid rgba($blue, 0.3); }
+  &.primary { background: rgba($text-muted, 0.2); color: $text-muted; }
+}
+
+/* --- SIDEBAR ACTIONS --- */
+.buttons-grid {
+  padding: 24px;
+  display: grid; gap: 16px;
+
+  .btn-action {
+    width: 100%; padding: 16px; border-radius: 12px; border: none; cursor: pointer;
+    font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: 0.2s; font-size: 1rem;
+
+    &.primary {
+      background: linear-gradient(135deg, $blue, darken($blue, 10%));
+      color: white;
+      box-shadow: 0 4px 15px rgba($blue, 0.4);
+      &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba($blue, 0.6); }
+    }
+
+    &.secondary {
+      background: transparent;
+      border: 1px solid $border;
+      color: $text-muted;
+      &:hover { border-color: $text-main; color: $text-main; background: rgba(255,255,255,0.05); }
+    }
+  }
+}
+
+/* --- STOCK LIST --- */
+.stock-list {
+  padding: 0 24px 24px 24px;
+  
   .stock-item {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid transparent;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
     
-    &:hover { border-color: #e2e8f0; background: #fff; }
-
-    .item-info {
-      display: flex; flex-direction: column;
-      .name { font-weight: 600; font-size: 14px; color: $text-dark; }
-      .sku { font-size: 11px; color: $text-light; margin-top: 2px; }
-    }
+    &:last-child { border-bottom: none; }
+    
+    .name { display: block; font-weight: 600; color: $text-main; }
+    .sku { font-size: 0.8rem; color: $text-muted; }
+    
     .qty-badge {
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
-      &.critical { background: #fee2e2; color: #b91c1c; }
+      background: rgba($red, 0.1); color: $red;
+      padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.85rem;
+      border: 1px solid rgba($red, 0.2);
     }
   }
-  .empty-stock { text-align: center; color: #15803d; padding: 20px; i { font-size: 24px; margin-bottom: 5px; display: block; } }
+}
+
+.count-badge {
+  background: $red; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem;
+}
+
+.empty-state {
+  text-align: center; padding: 40px; color: $text-muted;
+  i { font-size: 2.5rem; display: block; margin-bottom: 10px; opacity: 0.5; }
 }

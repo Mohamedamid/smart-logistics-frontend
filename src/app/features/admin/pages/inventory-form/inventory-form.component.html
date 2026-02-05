@@ -1,0 +1,54 @@
+<div class="form-container">
+
+  <div class="form-header">
+    <h2>
+      <i class='bx' [ngClass]="isEditMode ? 'bx-edit' : 'bx-plus-circle'"></i>
+      {{ isEditMode ? 'Modifier Stock' : 'Initialiser Stock' }}
+    </h2>
+
+    <button class="btn-back" routerLink="/admin/inventory">
+      <i class='bx bx-arrow-back'></i> Retour
+    </button>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="inventoryForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>ID Produit</label>
+          <input type="number" formControlName="productId">
+        </div>
+
+        <div class="form-group">
+          <label>ID Entrepôt</label>
+          <input type="number" formControlName="warehouseId">
+        </div>
+
+        <div class="form-group">
+          <label>Quantité en main</label>
+          <input type="number" formControlName="quantityOnHand">
+        </div>
+
+        <div class="form-group">
+          <label>Quantité réservée</label>
+          <input type="number" formControlName="quantityReserved">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/admin/inventory">
+          Annuler
+        </button>
+
+        <button type="submit" class="btn-submit" [disabled]="inventoryForm.invalid || isLoading">
+          <i class='bx bx-save'></i>
+          {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

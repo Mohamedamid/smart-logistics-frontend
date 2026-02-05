@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-// ✅ Interfaces matching Backend DTOs
 export interface DashboardStats {
   totalUsers: number;
   totalOrders: number;
@@ -13,24 +12,24 @@ export interface DashboardStats {
 export interface RecentOrder {
   id: number;
   clientName: string;
-  date: string;       // LocalDateTime (ISO String)
-  amount: number;     // Total Price calculated in Backend
+  date: string;     
+  amount: number;    
   status: string;
-  statusClass?: string; // For UI Colors
+  statusClass?: string;
 }
 
 export interface LowStockProduct {
   id: number;
   name: string;
   sku: string;
-  quantity: number;   // Comes from Inventory quantityOnHand
+  quantity: number;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class DashboardService {
-  private apiUrl = 'http://localhost:8082/api/dashboard'; // ⚠️ Check Port
+  private apiUrl = 'http://localhost:8082/api/dashboard';
 
   constructor(private http: HttpClient) {}
 

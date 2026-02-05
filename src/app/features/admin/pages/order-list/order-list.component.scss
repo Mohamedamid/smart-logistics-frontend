@@ -1,0 +1,401 @@
+// // Variables
+// $primary: #2563eb;
+// $bg-color: #f3f4f6;
+// $text-dark: #1f2937;
+// $text-light: #6b7280;
+// $border-color: #e5e7eb;
+
+// .page-container {
+//   padding: 2rem;
+//   background-color: $bg-color;
+//   min-height: 100vh;
+// }
+
+// .page-header {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   margin-bottom: 2rem;
+
+//   .header-title {
+//     h2 {
+//       font-size: 1.5rem;
+//       font-weight: 700;
+//       color: $text-dark;
+//       margin: 0;
+//     }
+//     p {
+//       color: $text-light;
+//       margin-top: 5px;
+//       font-size: 0.9rem;
+//     }
+//   }
+
+//   .btn-primary {
+//     background: $primary;
+//     color: white;
+//     border: none;
+//     padding: 10px 20px;
+//     border-radius: 8px;
+//     font-weight: 500;
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     cursor: pointer;
+//     transition: all 0.2s;
+//     text-decoration: none;
+
+//     &:hover {
+//       background: darken($primary, 5%);
+//       transform: translateY(-1px);
+//       box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+//     }
+//   }
+// }
+
+// .table-container {
+//   background: white;
+//   border-radius: 12px;
+//   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+//   overflow: hidden;
+
+//   table {
+//     width: 100%;
+//     border-collapse: collapse;
+
+//     thead {
+//       background: #f9fafb;
+//       tr {
+//         border-bottom: 1px solid $border-color;
+//       }
+//       th {
+//         padding: 16px;
+//         text-align: left;
+//         font-size: 0.85rem;
+//         font-weight: 600;
+//         color: $text-light;
+//         text-transform: uppercase;
+//         letter-spacing: 0.05em;
+
+//         &.text-right { text-align: right; }
+//       }
+//     }
+
+//     tbody {
+//       tr {
+//         border-bottom: 1px solid $border-color;
+//         transition: background 0.2s;
+
+//         &:last-child { border-bottom: none; }
+//         &:hover { background: #f9fafb; }
+
+//         td {
+//           padding: 16px;
+//           color: $text-dark;
+//           vertical-align: middle;
+
+//           .id-badge {
+//             font-family: monospace;
+//             background: #f3f4f6;
+//             padding: 4px 8px;
+//             border-radius: 4px;
+//             font-size: 0.85rem;
+//             color: $text-dark;
+//           }
+
+//           &.date { color: $text-light; font-size: 0.9rem; }
+//           &.price { font-weight: 600; color: $text-dark; font-family: 'Roboto', sans-serif; }
+
+//           // --- STYLE DES STATUTS ---
+//           .badge.status {
+//             padding: 6px 12px;
+//             border-radius: 20px;
+//             font-size: 0.75rem;
+//             font-weight: 600;
+//             display: inline-block;
+
+//             &.pending { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }   // Orange
+//             &.validated { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; } // Bleu
+//             &.shipped { background: #f5f3ff; color: #7c3aed; border: 1px solid #ede9fe; }  // Violet
+//             &.delivered { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; } // Vert
+//             &.canceled { background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; }  // Rouge
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// .actions {
+//   .btn-icon {
+//     background: transparent;
+//     border: none;
+//     font-size: 1.2rem;
+//     padding: 8px;
+//     border-radius: 6px;
+//     cursor: pointer;
+//     transition: 0.2s;
+//     margin-left: 5px;
+
+//     &.check { color: #10b981; background: rgba(16, 185, 129, 0.1); &:hover { background: #10b981; color: white; } }
+//     &.edit { color: #3b82f6; &:hover { background: #eff6ff; } }
+//     &.delete { color: #ef4444; &:hover { background: #fef2f2; } }
+//   }
+// }
+
+// .empty-state {
+//   padding: 60px;
+//   text-align: center;
+//   color: $text-light;
+//   i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+//   p { font-size: 1.1rem; }
+// }
+
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond de page (Dark Navy)
+$bg-card: #1e293b;       // Fond de la carte (Slate)
+$text-main: #f8fafc;     // Texte principal (Blanc)
+$text-muted: #94a3b8;    // Texte secondaire (Gris)
+$primary: #3b82f6;       // Bleu Néon
+$success: #10b981;       // Vert
+$warning: #f59e0b;       // Orange
+$danger: #ef4444;        // Rouge
+$purple: #8b5cf6;        // Violet (Expédié)
+$border: #334155;        // Bordures sombres
+
+// --- MIXINS ---
+@mixin transition {
+  transition: all 0.2s ease-in-out;
+}
+
+// --- CONTAINER GLOBAL ---
+.page-container {
+  padding-inline: 2rem;
+  background-color: $bg-body;
+//   min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: $text-main;
+}
+
+// --- HEADER ---
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .header-title {
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-main;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    p {
+      color: $text-muted;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, $primary, darken($primary, 10%));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba($primary, 0.3); // Effet Glow
+    @include transition;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary, 0.5);
+    }
+
+    i { font-size: 1.2rem; }
+  }
+}
+
+// --- TABLEAU DARK ---
+.table-container {
+  background: $bg-card;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid $border;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  text-align: center;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background-color: rgba(0, 0, 0, 0.2);
+      th {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        color: $text-muted;
+        border-bottom: 1px solid $border;
+        text-align: center;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        @include transition;
+
+        &:last-child { border-bottom: none; }
+        
+        &:hover { 
+          background-color: rgba(255, 255, 255, 0.02); 
+        }
+
+        td {
+          padding: 1rem 1.5rem;
+          color: $text-main;
+          vertical-align: middle;
+          font-size: 0.95rem;
+
+          // ID Badge (#123)
+          .id-badge {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: $text-muted;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            border: 1px solid $border;
+          }
+
+          // Dates
+          &.date { color: $text-muted; font-size: 0.85rem; }
+
+          // Prix
+          &.price { 
+            font-weight: 700; 
+            color: $success; // Prix en vert c'est souvent mieux
+            font-family: 'Segoe UI', sans-serif; 
+            font-size: 1rem;
+          }
+
+          // --- STATUTS (High-Tech Badges) ---
+          .badge.status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+            // En Création / Pending (Orange)
+            &.created, &.pending { 
+              background: rgba($warning, 0.15); 
+              color: $warning; 
+              border-color: rgba($warning, 0.2);
+            }
+            
+            // Validée (Bleu)
+            &.validated { 
+              background: rgba($primary, 0.15); 
+              color: $primary; 
+              border-color: rgba($primary, 0.2);
+            }
+
+            // Expédiée (Violet)
+            &.shipped { 
+              background: rgba($purple, 0.15); 
+              color: $purple; 
+              border-color: rgba($purple, 0.2);
+            }
+
+            // Livrée (Vert)
+            &.delivered { 
+              background: rgba($success, 0.15); 
+              color: $success; 
+              border-color: rgba($success, 0.2);
+            }
+
+            // Annulée (Rouge)
+            &.canceled { 
+              background: rgba($danger, 0.15); 
+              color: $danger; 
+              border-color: rgba($danger, 0.2);
+              opacity: 0.8;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// --- ACTIONS ---
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  .btn-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    // Bouton Valider (Check)
+    &.check { 
+      color: $success; 
+      background: rgba($success, 0.1); 
+      border: 1px solid rgba($success, 0.2);
+
+      &:hover { 
+        background: $success; 
+        color: white; 
+        box-shadow: 0 0 10px rgba($success, 0.4);
+      } 
+    }
+
+    // Autres boutons (Edit/Delete) si tu en ajoutes
+    &.edit { color: $primary; &:hover { background: rgba($primary, 0.1); } }
+    &.delete { color: $danger; &:hover { background: rgba($danger, 0.1); } }
+  }
+}
+
+.text-right { text-align: right; }
+
+// --- EMPTY STATE ---
+.empty-state {
+  padding: 5rem;
+  text-align: center;
+  color: $text-muted;
+  
+  i { 
+    font-size: 3rem; 
+    margin-bottom: 1rem; 
+    opacity: 0.3; 
+    display: block; 
+  }
+  p { font-size: 1rem; }
+}

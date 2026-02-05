@@ -1,0 +1,373 @@
+// // --- VARIABLES (Intégrées directement pour éviter les erreurs) ---
+// $primary-color: #3b82f6;
+// $primary-hover: #2563eb;
+// $danger-color: #ef4444;
+// $text-dark: #1e293b;
+// $text-light: #64748b;
+// $bg-color: #f1f5f9;
+// $card-bg: #ffffff;
+// $border-color: #e2e8f0;
+
+// // --- MIXINS ---
+// @mixin card-shadow {
+//   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+// }
+
+// @mixin transition {
+//   transition: all 0.2s ease-in-out;
+// }
+
+// // --- STYLE ---
+// .page-container {
+//   padding: 2rem;
+//   background-color: $bg-color;
+//   min-height: 100vh;
+//   font-family: 'Segoe UI', Roboto, sans-serif;
+// }
+
+// // Header
+// .page-header {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   margin-bottom: 2rem;
+
+//   .header-title {
+//     h2 {
+//       font-size: 1.5rem;
+//       font-weight: 700;
+//       color: $text-dark;
+//       margin: 0 0 0.5rem 0;
+//     }
+//     p {
+//       color: $text-light;
+//       margin: 0;
+//       font-size: 0.9rem;
+//     }
+//   }
+
+//   .btn-primary {
+//     background-color: $primary-color;
+//     color: white;
+//     border: none;
+//     padding: 0.75rem 1.5rem;
+//     border-radius: 8px;
+//     font-weight: 600;
+//     cursor: pointer;
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     text-decoration: none; // Important pour routerLink
+//     @include transition;
+//     @include card-shadow;
+
+//     &:hover {
+//       background-color: $primary-hover;
+//       transform: translateY(-2px);
+//     }
+
+//     i { font-size: 1.2rem; }
+//   }
+// }
+
+// // Loading
+// .loading-state {
+//   text-align: center;
+//   padding: 3rem;
+//   color: $text-light;
+//   font-size: 1.2rem;
+  
+//   i { margin-right: 10px; color: $primary-color; }
+// }
+
+// // Tableau
+// .table-container {
+//   background: $card-bg;
+//   border-radius: 12px;
+//   overflow: hidden;
+//   border: 1px solid $border-color;
+//   @include card-shadow;
+
+//   table {
+//     width: 100%;
+//     border-collapse: collapse;
+
+//     thead {
+//       background-color: #f8fafc;
+//       th {
+//         padding: 1rem 1.5rem;
+//         text-align: left;
+//         font-size: 0.75rem;
+//         text-transform: uppercase;
+//         letter-spacing: 0.05em;
+//         font-weight: 600;
+//         color: $text-light;
+//         border-bottom: 1px solid $border-color;
+//       }
+//     }
+
+//     tbody {
+//       tr {
+//         border-bottom: 1px solid $border-color;
+//         @include transition;
+
+//         &:last-child { border-bottom: none; }
+//         &:hover { background-color: #f8fafc; }
+
+//         td {
+//           padding: 1rem 1.5rem;
+//           color: $text-dark;
+//           vertical-align: middle;
+//           font-size: 0.95rem;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// // Badges & Actions
+// .id-badge {
+//   background-color: #f1f5f9;
+//   color: $text-light;
+//   padding: 4px 8px;
+//   border-radius: 6px;
+//   font-family: monospace;
+//   font-size: 0.85rem;
+// }
+
+// .badge.role {
+//   background-color: #dbeafe;
+//   color: $primary-color;
+//   padding: 4px 12px;
+//   border-radius: 20px;
+//   font-size: 0.75rem;
+//   font-weight: 700;
+// }
+
+// .actions {
+//   .btn-icon {
+//     background: transparent;
+//     border: none;
+//     cursor: pointer;
+//     padding: 8px;
+//     border-radius: 6px;
+//     color: $text-light;
+//     @include transition;
+
+//     i { font-size: 1.2rem; }
+
+//     &.edit:hover { color: $primary-color; background-color: #eff6ff; }
+//     &.delete:hover { color: $danger-color; background-color: #fef2f2; }
+//   }
+// }
+
+// .text-right { text-align: right; }
+
+// // Empty State
+// .empty-state {
+//   padding: 4rem;
+//   text-align: center;
+//   color: $text-light;
+//   i { font-size: 3rem; margin-bottom: 1rem; color: #cbd5e1; display: block; }
+//   p { margin: 0; font-size: 1rem; }
+// }
+
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond de page (Dark Navy)
+$bg-card: #1e293b;       // Fond de la carte (Slate)
+$text-main: #f8fafc;     // Texte principal (Blanc)
+$text-muted: #94a3b8;    // Texte secondaire (Gris)
+$primary: #3b82f6;       // Bleu Néon
+$danger: #ef4444;        // Rouge
+$border: #334155;        // Bordures sombres
+
+// --- MIXINS ---
+@mixin transition {
+  transition: all 0.2s ease-in-out;
+}
+
+// --- CONTAINER GLOBAL ---
+.page-container {
+  padding-inline: 2rem;
+//   background-color: $bg-body;
+  min-height: auto;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: $text-main;
+}
+
+// --- HEADER ---
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .header-title {
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-main; // Blanc
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    p {
+      color: $text-muted; // Gris
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, $primary, darken($primary, 10%)); // Dégradé
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba($primary, 0.3); // Glow
+    @include transition;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary, 0.5);
+    }
+
+    i { font-size: 1.2rem; }
+  }
+}
+
+// --- LOADING STATE ---
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+  color: $text-muted;
+  font-size: 1.2rem;
+  
+  i { margin-right: 10px; color: $primary; }
+}
+
+// --- TABLEAU DARK ---
+.table-container {
+  background: $bg-card; // Fond sombre
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid $border;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background-color: rgba(0, 0, 0, 0.2); // Légèrement plus foncé que la carte
+      th {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        color: $text-muted;
+        border-bottom: 1px solid $border;
+        text-align: center;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05); // Ligne très subtile
+        @include transition;
+
+        &:last-child { border-bottom: none; }
+        
+        // Hover Effect
+        &:hover { 
+          background-color: rgba(255, 255, 255, 0.02); 
+        }
+
+        td {
+          padding: 1rem 1.5rem;
+          color: $text-main;
+          vertical-align: middle;
+          font-size: 0.95rem;
+          text-align: center;
+          // Style spécifique pour l'email (icon gris)
+          i { color: $text-muted; }
+        }
+      }
+    }
+  }
+}
+
+// --- BADGES ---
+.id-badge {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: $text-muted;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  border: 1px solid $border;
+}
+
+.badge.role {
+  background-color: rgba($primary, 0.15); // Fond bleu transparent
+  color: $primary; // Texte bleu néon
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba($primary, 0.3); // Bordure subtile
+  text-transform: uppercase;
+}
+
+// --- ACTIONS ---
+.actions {
+    display: flex;
+    justify-content: center; 
+  .btn-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    color: $text-muted;
+    @include transition;
+
+    i { font-size: 1.3rem; }
+
+    &.edit:hover { 
+      color: $primary; 
+      background-color: rgba($primary, 0.1); 
+    }
+
+    &.delete:hover { 
+      color: $danger; 
+      background-color: rgba($danger, 0.1); 
+    }
+  }
+}
+
+.text-right { text-align: right; }
+
+// --- EMPTY STATE ---
+.empty-state {
+  padding: 4rem;
+  text-align: center;
+  color: $text-muted;
+  
+  i { 
+    font-size: 3rem; 
+    margin-bottom: 1rem; 
+    color: rgba($text-muted, 0.3); 
+    display: block; 
+  }
+  p { margin: 0; font-size: 1rem; }
+}

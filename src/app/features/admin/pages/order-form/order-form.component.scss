@@ -1,0 +1,320 @@
+// --- VARIABLES ---
+$bg-body: #0f172a; // Fond page
+$bg-card: #1e293b; // Fond carte
+$input-bg: #0f172a; // Fond input
+$text-main: #f8fafc; // Blanc
+$text-muted: #94a3b8; // Gris
+$primary: #3b82f6; // Bleu
+$danger: #ef4444; // Rouge
+$border: #334155; // Bordure
+
+@mixin transition {
+  transition: all 0.2s ease;
+}
+
+// --- 1. CONFIGURATION PAGE ---
+.form-page {
+  padding-inline: 2rem;
+  background-color: $bg-body;
+//   min-height: 100vh;
+  color: $text-main;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.content-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+// --- 2. HEADER ---
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    i {
+      color: $primary;
+    }
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-muted;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+    }
+  }
+}
+
+// --- 3. CARTE FORMULAIRE ---
+.form-card {
+  background: $bg-card;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+// --- 4. LAYOUT SPLIT (Gauche / Droite) ---
+.section-split {
+  display: grid;
+  // Colonne 1 (Titre): 200px | Colonne 2 (Contenu): Reste
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.section-left h3 {
+  font-size: 1.1rem;
+  color: $text-main;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  i {
+    color: $text-muted;
+  }
+}
+
+.section-right {
+  width: 100%;
+}
+
+// --- 5. INPUTS & LABELS ---
+.form-group .small-label {
+  display: block;
+  font-size: 0.75rem;
+  color: $text-muted;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+// Style de base pour les inputs
+.form-control {
+  width: 100%;
+  height: 44px;
+  background: $input-bg;
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: $text-main;
+  font-size: 0.95rem;
+  outline: none;
+  @include transition;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 2px rgba($primary, 0.2);
+  }
+
+  &::placeholder {
+    color: rgba($text-muted, 0.5);
+  }
+}
+
+// --- 6. SELECT CUSTOMISÉ (Fix pour Dark Mode) ---
+select.form-control {
+  appearance: none; // Supprime la flèche par défaut
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  // Flèche SVG Custom (Grise)
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px 12px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+
+  // Style des options (Liste déroulante)
+  option {
+    background-color: $input-bg;
+    color: $text-main;
+    padding: 10px;
+  }
+}
+
+// --- 7. TABLEAU (Layout Grid) ---
+.table-container {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+// Configuration Grille: Produit (Grand) | Qté (Petit) | Action (Fixe)
+$table-grid: 3fr 1fr 60px;
+
+.table-header {
+  display: grid;
+  grid-template-columns: $table-grid;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 0 10px 0 4px; // Padding à droite pour compenser la scrollbar
+
+  div {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: $text-muted;
+    text-transform: uppercase;
+  }
+  .th-act {
+    text-align: center;
+  }
+}
+
+// --- GESTION DU SCROLL ---
+.table-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  // Limite la hauteur à environ 3 lignes
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  // Scrollbar Custom
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $border;
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: $text-muted;
+  }
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: $table-grid;
+  gap: 12px;
+  align-items: center;
+  .td-act {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+// --- 8. BOUTONS ---
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-icon.delete {
+  background: transparent;
+  border: 1px solid $danger;
+  color: $danger;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:hover {
+    background: $danger;
+    color: white;
+  }
+}
+
+.table-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-add-line {
+  background: rgba($primary, 0.1);
+  color: $primary;
+  border: 1px dashed rgba($primary, 0.5);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  @include transition;
+  &:hover {
+    background: $primary;
+    color: white;
+    border-style: solid;
+  }
+}
+
+// --- 9. FOOTER GLOBAL ---
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @include transition;
+  }
+
+  .btn-cancel {
+    background: white;
+    color: #1e293b;
+    &:hover {
+      background: #f1f5f9;
+    }
+  }
+
+  .btn-validate {
+    background: #334155;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    &:hover {
+      background: $primary;
+      border-color: $primary;
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}

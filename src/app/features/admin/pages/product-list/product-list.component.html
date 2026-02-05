@@ -28,9 +28,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let product of products">
+          
           <td class="sku">#{{ product.sku }}</td>
+          
           <td><strong>{{ product.name }}</strong></td>
+          
           <td><span class="badge category">{{ product.category }}</span></td>
+          
           <td class="price">{{ product.price | number:'1.2-2' }} DH</td>
           
           <td>

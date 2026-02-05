@@ -1,0 +1,57 @@
+<div class="form-container">
+  
+  <div class="form-header">
+    <h2>
+      <i class='bx' [ngClass]="isEditMode ? 'bx-edit' : 'bx-user-plus'"></i>
+      {{ isEditMode ? 'Modifier le Client' : 'Nouveau Client' }}
+    </h2>
+    <button class="btn-back" routerLink="/admin/clients">
+      <i class='bx bx-arrow-back'></i> Retour
+    </button>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+      
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class='bx bx-error-circle'></i> {{ errorMessage }}
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Nom du Client / Entreprise</label>
+          <input type="text" formControlName="name" placeholder="Ex: LogiTrans S.A.R.L">
+          <small class="error" *ngIf="clientForm.get('name')?.touched && clientForm.get('name')?.invalid">
+            Le nom est requis.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Email de connexion</label>
+          <input type="email" formControlName="email" placeholder="client@company.com">
+          <small class="error" *ngIf="clientForm.get('email')?.touched && clientForm.get('email')?.invalid">
+            Email valide requis.
+          </small>
+        </div>
+
+        <div class="form-group" *ngIf="!isEditMode">
+          <label>Mot de passe</label>
+          <input type="password" formControlName="password" placeholder="******">
+          <small class="hint">Ce mot de passe servira à la connexion du client.</small>
+          <small class="error" *ngIf="clientForm.get('password')?.touched && clientForm.get('password')?.invalid">
+            Min 6 caractères.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/admin/clients">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="clientForm.invalid || isLoading">
+          <i class='bx' [ngClass]="isLoading ? 'bx-loader-alt bx-spin' : 'bx-save'"></i>
+          {{ isLoading ? 'Enregistrement...' : (isEditMode ? 'Mettre à jour' : 'Créer Client & Compte') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

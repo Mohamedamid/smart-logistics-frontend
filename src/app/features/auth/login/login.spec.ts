@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Login } from '../login';
+import { Login } from './login';
 
 describe('LoginComponent', () => {
   let component: Login;

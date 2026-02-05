@@ -28,7 +28,6 @@ export class RefreshTokenInterceptor implements HttpInterceptor {
             return this.auth.refreshToken({ refreshToken }).pipe(
               switchMap((res) => {
                 this.isRefreshing = false;
-                // إعادة إرسال الطلب الأصلي مع التوكن الجديد
                 const cloned = req.clone({
                   setHeaders: { Authorization: `Bearer ${res.accessToken}` },
                 });

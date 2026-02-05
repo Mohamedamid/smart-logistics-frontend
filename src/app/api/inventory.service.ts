@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-// واجهة البيانات (للعرض)
 export interface Inventory {
   id: number;
   quantityOnHand: number;
@@ -12,7 +11,6 @@ export interface Inventory {
   warehouse: { id: number; name: string; location: string };
 }
 
-// واجهة إنشاء مخزون جديد (Initialisation)
 export interface InventoryRequest {
   productId: number;
   warehouseId: number;
@@ -20,7 +18,6 @@ export interface InventoryRequest {
   quantityReserved: number;
 }
 
-// واجهة الحركات (لزر Stock)
 export interface InventoryMovementRequest {
   idProduc: number;
   idWarehouse: number;
@@ -37,18 +34,27 @@ export class InventoryService {
 
   constructor(private http: HttpClient) {}
 
-  // ✅ GET: جلب القائمة
   getAllInventories(): Observable<Inventory[]> {
     return this.http.get<Inventory[]>(`${this.baseUrl}/inventory`);
   }
 
-  // ✅ POST: إنشاء مخزون جديد (Initialisation)
   createInventory(data: InventoryRequest): Observable<any> {
     return this.http.post(`${this.baseUrl}/inventory`, data);
   }
 
-  // ✅ POST: تسجيل حركة (Movement)
   createMovement(data: InventoryMovementRequest): Observable<any> {
     return this.http.post(`${this.baseUrl}/InventoryMovement/creat`, data);
+  }
+
+  updateInventory(id: number, data: InventoryRequest): Observable<any> {
+    return this.http.put(`${this.baseUrl}/inventory/${id}`, data);
+  }
+
+  getInventoryById(id: number): Observable<Inventory> {
+    return this.http.get<Inventory>(`${this.baseUrl}/inventory/${id}`);
+  }
+
+  deleteInventory(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/inventory/${id}`);
   }
 }

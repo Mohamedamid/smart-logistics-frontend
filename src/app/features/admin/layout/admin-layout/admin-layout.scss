@@ -1,26 +1,83 @@
+// .admin-container {
+//   display: flex; /* هذا هو السر باش يجيو جنب جنب */
+//   width: 100%;
+//   min-height: 100vh;
+// }
+
+// .sidebar-container {
+//   width: 260px; /* العرض ديال Sidebar */
+//   flex-shrink: 0; /* باش ما تصغارش */
+//   background-color: #1e293b;
+//   min-height: 100vh;
+// }
+
+// .main-content {
+//   flex-grow: 1; /* كياخد المساحة الباقية كاملة */
+//   display: flex;
+//   flex-direction: column;
+//   background-color: #f3f4f6;
+//   width: calc(100% - 260px); 
+// }
+
+// .page-content {
+//   flex: 1;
+//   padding: 20px;
+//   overflow-y: auto;
+// }
+
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond principal (Dark Navy)
+$bg-sidebar: #1e293b;    // Fond Sidebar (Meme couleur que les cartes)
+$border-color: #334155;  // Couleur dyal l-khotout (Separators)
+
 .admin-container {
-  display: flex; /* هذا هو السر باش يجيو جنب جنب */
+  display: flex;
   width: 100%;
   min-height: 100vh;
+  background-color: $bg-body; // Important: Bach maybanolch l-fraghat baydin
 }
 
 .sidebar-container {
-  width: 260px; /* العرض ديال Sidebar */
-  flex-shrink: 0; /* باش ما تصغارش */
-  background-color: #1e293b;
+  width: 260px;
+  flex-shrink: 0;
+  background-color: $bg-sidebar;
   min-height: 100vh;
+  
+  // Nzidou had l-border 3la limen bach tefraq sidebar 3la l-mohtawa
+  border-right: 1px solid $border-color; 
+  
+  // Transition ila knti baghi tkhaba3 sidebar mn b3d
+  transition: all 0.3s ease;
 }
 
 .main-content {
-  flex-grow: 1; /* كياخد المساحة الباقية كاملة */
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
-  background-color: #f3f4f6;
+  
+  // Hna beddelna l-background men gris fateh (#f3f4f6) l Dark Navy
+  background-color: $bg-body; 
+  
+  // Width: Flexbox k تكلف biha, walakin nkhalliwha kima dertiha ila bghiti
   width: calc(100% - 260px); 
+  position: relative;
 }
 
 .page-content {
   flex: 1;
-  padding: 20px;
+  padding: 24px; // Zidna chwiya f padding bach yban l-content mrta7
   overflow-y: auto;
+  
+  // --- SCROLLBAR SOMBRE (Pour cette zone seulement) ---
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: $bg-body;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: 4px;
+    &:hover { background: #475569; }
+  }
 }

@@ -1,0 +1,77 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>
+      <i class="bx" [ngClass]="isEditMode ? 'bx-user-check' : 'bx-user-plus'"></i>
+      {{ isEditMode ? "Modifier l'Utilisateur" : 'Nouvel Utilisateur' }}
+    </h2>
+    <button class="btn-back" routerLink="/admin/users">
+      <i class="bx bx-arrow-back"></i> Retour
+    </button>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class="bx bx-error-circle"></i> {{ errorMessage }}
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Adresse Email</label>
+          <input type="email" formControlName="email" placeholder="utilisateur@exemple.com" />
+          <small
+            class="error"
+            *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid"
+          >
+            Email valide requis.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" formControlName="password" placeholder="******" />
+          <small class="hint" *ngIf="isEditMode">Laisser vide pour ne pas modifier.</small>
+          <small
+            class="error"
+            *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid"
+          >
+            Min 6 caractères.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Rôle</label>
+          <select formControlName="role">
+            <option value="" disabled>Sélectionner un rôle...</option>
+            <option value="ADMIN">Administrateur</option>
+            <option value="WAREHOUSE_MANAGER">Manager Entrepôt</option>
+            <option value="CLIENT">Client</option>
+          </select>
+          <small
+            class="error"
+            *ngIf="userForm.get('role')?.touched && userForm.get('role')?.invalid"
+          >
+            Le rôle est obligatoire.
+          </small>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; padding-top: 30px">
+          <label style="display: flex; align-items: center; cursor: pointer; gap: 10px; margin: 0">
+            <input type="checkbox" formControlName="active" style="width: 20px; height: 20px" />
+            <span style="font-weight: 500">Compte Actif</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/admin/users">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="userForm.invalid || isLoading">
+          <i class="bx" [ngClass]="isLoading ? 'bx-loader-alt bx-spin' : 'bx-save'"></i>
+          {{
+            isLoading ? 'Enregistrement...' : isEditMode ? 'Mettre à jour' : "Créer l'utilisateur"
+          }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

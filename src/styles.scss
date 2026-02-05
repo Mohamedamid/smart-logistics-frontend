@@ -1,22 +1,39 @@
-/* src/styles.scss */
+:root {
+  --bg-body: #0f172a;       // Fond principal (Dark Navy)
+  --bg-card: #1e293b;       // Fond des cartes / Sidebar
+  --text-main: #f8fafc;     // Texte Blanc
+  --text-muted: #94a3b8;    // Texte Gris
+  --primary: #3b82f6;       // Bleu Néon
+  --danger: #ef4444;        // Rouge
+  --border: #334155;        // Bordures sombres
+}
 
-// هذا السطر يمنع العناصر من تجاوز حجمها بسبب الـ Padding
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f3f4f6; // لون خلفية عام
-  color: #1f2937;
-  margin: 0;
+html, body {
+  height: 100%;             // Important pour le layout fixe
+  // overflow: hidden;         // Empêche le double scroll
 }
 
-// تحسينات عامة للروابط
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
 a {
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s;
 }
+
+// Custom Scrollbar Global
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

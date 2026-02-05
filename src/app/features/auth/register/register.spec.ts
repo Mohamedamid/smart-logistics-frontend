@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Register } from '../register';
+import { Register } from './register';
 
 describe('RegisterComponent', () => {
   let component: Register;

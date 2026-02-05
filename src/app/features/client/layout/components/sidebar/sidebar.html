@@ -1,0 +1,39 @@
+<div class="sidebar-content">
+  
+  <div class="logo">
+    <i class='bx bxs-truck'></i>
+    <span>SmartLogistics</span>
+  </div>
+
+  <ul class="menu">
+    
+    <li routerLink="/client/dashboard" routerLinkActive="active">
+      <i class='bx bxs-dashboard'></i> 
+      <span>Vue d'ensemble</span>
+    </li>
+
+    <li routerLink="/client/catalog" routerLinkActive="active">
+      <i class='bx bxs-store'></i> 
+      <span>Catalogue</span>
+    </li>
+
+    <li routerLink="/client/cart" routerLinkActive="active">
+      <i class='bx bxs-cart-alt'></i> 
+      <span>Mon Panier</span>
+    </li>
+
+    <li routerLink="/client/orders" routerLinkActive="active">
+      <i class='bx bxs-package'></i> 
+      <span>Mes Commandes</span>
+    </li>
+
+  </ul>
+
+  <div class="logout-section">
+    <button (click)="logout()">
+      <i class='bx bx-log-out'></i> 
+      <span>Déconnexion</span>
+    </button>
+  </div>
+
+</div>

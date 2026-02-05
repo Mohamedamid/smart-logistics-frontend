@@ -30,8 +30,13 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.apiUrl}/active`);
   }
 
+  
   getProductById(id: number): Observable<Product> {
     return this.http.get<Product>(`${this.apiUrl}/${id}`);
+  }
+  
+  getAllProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl);
   }
 
   createProduct(product: ProductRequest): Observable<any> {

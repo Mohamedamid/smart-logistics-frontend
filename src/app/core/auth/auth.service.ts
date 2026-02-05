@@ -20,6 +20,8 @@ export interface RefreshTokenPayload {
 
 export interface AuthResponse {
   accessToken: string;
+  firstName: string;
+  lastName: string;
   refreshToken: string;
   tokenType?: string;
   expiresIn?: number;
@@ -31,10 +33,24 @@ export interface AuthResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private apiUrl = 'http://localhost:8082/auth';
-  private currentUserSubject = new BehaviorSubject<AuthResponse | null>(null);
-  currentUser$ = this.currentUserSubject.asObservable();
+  
 
-  constructor(private http: HttpClient) {}
+  private currentUserSubject = new BehaviorSubject<AuthResponse | null>(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
+
+  constructor(private http: HttpClient) {
+
+    const storedUser = localStorage.getItem('user_data');
+    if (storedUser) {
+      try {
+        const user = JSON.parse(storedUser);
+        this.currentUserSubject.next(user);
+      } catch (e) {
+        console.error('Erreur lors de la récupération de la session', e);
+        this.doLogout(); 
+      }
+    }
+  }
 
   login(payload: LoginPayload): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, payload).pipe(
@@ -55,8 +71,7 @@ export class AuthService {
       })
     );
   }
-
-  logout(payload: RefreshTokenPayload): Observable<any> {
+   logout(payload: RefreshTokenPayload): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/logout`, payload).pipe(
       tap(() => {
         this.currentUserSubject.next(null);
@@ -69,7 +84,21 @@ export class AuthService {
   private setSession(auth: AuthResponse) {
     localStorage.setItem('accessToken', auth.accessToken);
     localStorage.setItem('refreshToken', auth.refreshToken);
+    
+    localStorage.setItem('user_data', JSON.stringify(auth));
+    
     this.currentUserSubject.next(auth);
+  }
+
+  public doLogout() {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('user_data');
+    this.currentUserSubject.next(null);
+  }
+
+  getUser(): AuthResponse | null {
+    return this.currentUserSubject.value;
   }
 
   getAccessToken(): string | null {

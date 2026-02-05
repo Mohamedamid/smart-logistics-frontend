@@ -1,0 +1,116 @@
+<!-- <div class="page-container">
+  <div class="page-header">
+    <div class="header-title">
+      <h2>🛒 Commandes</h2>
+      <p>Total: {{ orders.length }}</p>
+    </div>
+    <button class="btn-primary" routerLink="/admin/orders/add">
+      <i class='bx bx-plus'></i> Créer
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Réf</th>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td><span class="id-badge">#{{ order.orderId }}</span></td>
+          <td>
+            <div class="client-info">
+              <span class="name">{{ order.clientName }}</span>
+            </div>
+          </td>
+          <td class="date">{{ order.orderCreatedAt | date:'dd/MM HH:mm' }}</td>
+          <td class="price">{{ order.totalPrice }} DH</td>
+          <td>
+            <span class="badge status" [ngClass]="order.orderStatus.toLowerCase()">
+              {{ order.orderStatus }}
+            </span>
+          </td>
+          <td class="text-right actions">
+            <button class="btn-icon check" *ngIf="order.orderStatus === 'CREATED'" (click)="validateOrder(order.orderId)">
+              <i class='bx bx-check-circle'></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="orders.length === 0" class="empty-state">
+      <p>Aucune commande trouvée.</p>
+    </div>
+  </div>
+</div> -->
+
+<div class="page-container">
+  
+  <div class="page-header">
+    <div class="header-title">
+      <h2>🛒 Commandes</h2>
+      <p>Suivi des commandes clients (Total: {{ orders.length }})</p>
+    </div>
+    <button class="btn-primary" routerLink="/admin/orders/add">
+      <i class='bx bx-plus'></i> Créer Commande
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Réf</th>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td><span class="id-badge">#{{ order.orderId }}</span></td>
+          
+          <td>
+            <div class="client-info">
+              <span style="font-weight: 600;">{{ order.clientName }}</span>
+            </div>
+          </td>
+          
+          <td class="date">{{ order.orderCreatedAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          
+          <td class="price">{{ order.totalPrice }} DH</td>
+          
+          <td>
+            <span class="badge status" [ngClass]="order.orderStatus.toLowerCase()">
+              {{ order.orderStatus }}
+            </span>
+          </td>
+          
+          <td class="text-right actions">
+            <button class="btn-icon check" 
+                    *ngIf="order.orderStatus === 'CREATED'" 
+                    (click)="validateOrder(order.orderId)"
+                    title="Valider la commande">
+              <i class='bx bx-check'></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="orders.length === 0" class="empty-state">
+      <i class='bx bx-cart-alt'></i>
+      <p>Aucune commande trouvée.</p>
+    </div>
+  </div>
+  
+</div>

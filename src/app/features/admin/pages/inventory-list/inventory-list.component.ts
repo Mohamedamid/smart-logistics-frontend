@@ -1,91 +1,58 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { InventoryService, Inventory, InventoryRequest } from '../../../../api/inventory.service'; // تأكد من المسار
+import { RouterModule } from '@angular/router'; // Important pour routerLink
 import Swal from 'sweetalert2';
+import { InventoryService, Inventory } from '../../../../api/inventory.service';
 
 @Component({
   selector: 'app-inventory-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule], 
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.scss'
 })
 export class InventoryListComponent implements OnInit {
-  inventories: Inventory[] = [];
-  isLoading = true;
+
+  inventories: Inventory[] = []; 
+  isLoading: boolean = true;
 
   constructor(private inventoryService: InventoryService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadInventories();
   }
 
   loadInventories() {
     this.isLoading = true;
     this.inventoryService.getAllInventories().subscribe({
-      next: (data: Inventory[]) => {
+      next: (data) => {
         this.inventories = data;
         this.isLoading = false;
       },
-      error: (err: any) => {
-        console.error('Erreur chargement stock:', err);
+      error: (err) => {
+        console.error(err);
         this.isLoading = false;
       }
     });
   }
 
-  // 🔥 دالة فتح نافذة إنشاء مخزون جديد
-  openCreateModal() {
+  deleteInventory(id: number) {
     Swal.fire({
-      title: 'Initialiser un Stock',
-      html: `
-        <div style="text-align: left; font-size: 14px;">
-          <label style="font-weight:600">ID Produit</label>
-          <input id="swal-prod" type="number" class="swal2-input" placeholder="Ex: 1" style="margin: 5px 0 10px 0; width: 100%">
-          
-          <label style="font-weight:600">ID Entrepôt</label>
-          <input id="swal-ware" type="number" class="swal2-input" placeholder="Ex: 1" style="margin: 5px 0 10px 0; width: 100%">
-          
-          <label style="font-weight:600">Quantité Initiale</label>
-          <input id="swal-qty" type="number" class="swal2-input" value="0" min="0" style="margin: 5px 0 10px 0; width: 100%">
-        </div>
-      `,
+      title: 'Êtes-vous sûr ?',
+      text: "Cette action est irréversible !",
+      icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Créer',
-      cancelButtonText: 'Annuler',
-      confirmButtonColor: '#2563eb',
-      preConfirm: () => {
-        const productId = (document.getElementById('swal-prod') as HTMLInputElement).value;
-        const warehouseId = (document.getElementById('swal-ware') as HTMLInputElement).value;
-        const quantity = (document.getElementById('swal-qty') as HTMLInputElement).value;
-
-        if (!productId || !warehouseId) {
-          Swal.showValidationMessage('Produit et Entrepôt sont obligatoires');
-          return false;
-        }
-        return { 
-          productId: Number(productId), 
-          warehouseId: Number(warehouseId),
-          quantityOnHand: Number(quantity),
-          quantityReserved: 0 
-        };
-      }
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Oui, supprimer'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.saveNewInventory(result.value);
-      }
-    });
-  }
-
-  saveNewInventory(data: InventoryRequest) {
-    this.inventoryService.createInventory(data).subscribe({
-      next: () => {
-        Swal.fire('Succès', 'Stock initialisé avec succès !', 'success');
-        this.loadInventories(); // تحديث الجدول
-      },
-      error: (err: any) => {
-        Swal.fire('Erreur', err.error?.message || 'Ce stock existe déjà ou données invalides', 'error');
+        this.inventoryService.deleteInventory(id).subscribe({
+          next: () => {
+            this.inventories = this.inventories.filter(i => i.id !== id);
+            Swal.fire('Supprimé!', 'Enregistrement supprimé.', 'success');
+          },
+          error: () => Swal.fire('Erreur', 'Impossible de supprimer.', 'error')
+        });
       }
     });
   }

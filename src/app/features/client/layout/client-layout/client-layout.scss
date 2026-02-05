@@ -1,0 +1,48 @@
+// --- VARIABLES ---
+$bg-body: #0f172a;       // Fond page
+$bg-sidebar: #1e293b;    // Fond Sidebar
+$border-color: #334155;
+
+.client-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: $bg-body;
+  position: relative; // Important
+}
+
+// Sidebar Container (Wrapper)
+.sidebar-container {
+  width: 260px; 
+  flex-shrink: 0;
+  // Hna ma ndiroch styles bzf hitach l-component sidebar fih position: fixed deja
+}
+
+// Main Content (Hna fin kayn l-fix)
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-body;
+  
+  // 🛑 LE FIX EST ICI : On pousse le contenu à droite
+//   margin-left: 260px; 
+  width: calc(100% - 260px); 
+  
+  min-height: 100vh;
+  position: relative;
+  z-index: 1; // Content ykon ta7t sidebar (sidebar 3ndha z-index: 1000 f component dyalha)
+}
+
+.page-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+// Responsive (Ila bghiti t9ad mobile mn b3d)
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}

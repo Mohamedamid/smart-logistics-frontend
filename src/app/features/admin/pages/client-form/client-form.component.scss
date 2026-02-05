@@ -1,0 +1,435 @@
+// // --- VARIABLES (Intégrées directement) ---
+// $primary-color: #3b82f6;
+// $primary-hover: #2563eb;
+// $danger-color: #ef4444;
+// $text-dark: #1e293b;
+// $text-light: #64748b;
+// $bg-color: #f1f5f9;
+// $card-bg: #ffffff;
+// $border-color: #e2e8f0;
+
+// // --- MIXINS ---
+// @mixin card-shadow {
+//   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+// }
+
+// @mixin transition {
+//   transition: all 0.2s ease-in-out;
+// }
+
+// // --- STYLE ---
+// .form-container {
+//   padding: 2rem;
+//   background-color: $bg-color;
+//   min-height: 100vh; // Assure que le fond couvre toute la page
+//   font-family: 'Segoe UI', Roboto, sans-serif;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center; // Centre le contenu
+// }
+
+// // Header
+// .form-header {
+//   width: 100%;
+//   max-width: 800px;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   margin-bottom: 2rem;
+
+//   h2 {
+//     display: flex;
+//     align-items: center;
+//     gap: 10px;
+//     font-size: 1.5rem;
+//     color: $text-dark;
+    
+//     i { color: $primary-color; }
+//   }
+
+//   .btn-back {
+//     background: transparent;
+//     border: 1px solid $border-color;
+//     color: $text-light;
+//     padding: 0.5rem 1rem;
+//     border-radius: 6px;
+//     cursor: pointer;
+//     display: flex;
+//     align-items: center;
+//     gap: 5px;
+//     text-decoration: none;
+//     @include transition;
+
+//     &:hover {
+//       background-color: white;
+//       color: $text-dark;
+//       border-color: $text-light;
+//     }
+//   }
+// }
+
+// // Card & Formulaire
+// .card {
+//   width: 100%;
+//   max-width: 800px;
+//   background: $card-bg;
+//   padding: 2.5rem;
+//   border-radius: 12px;
+//   border: 1px solid $border-color;
+//   @include card-shadow;
+// }
+
+// .alert-error {
+//   background-color: #fef2f2;
+//   border-left: 4px solid $danger-color;
+//   color: #991b1b;
+//   padding: 1rem;
+//   border-radius: 4px;
+//   margin-bottom: 2rem;
+//   display: flex;
+//   align-items: center;
+//   gap: 10px;
+// }
+
+// // Grille
+// .form-grid {
+//   display: grid;
+//   grid-template-columns: 1fr 1fr;
+//   gap: 1.5rem;
+//   margin-bottom: 2rem;
+
+//   @media (max-width: 600px) {
+//     grid-template-columns: 1fr;
+//   }
+// }
+
+// .form-group {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 0.5rem;
+
+//   &.full-width {
+//     grid-column: 1 / -1;
+//   }
+
+//   label {
+//     font-size: 0.9rem;
+//     font-weight: 600;
+//     color: $text-dark;
+//   }
+
+//   input {
+//     padding: 0.75rem 1rem;
+//     border: 1px solid $border-color;
+//     border-radius: 8px;
+//     font-size: 1rem;
+//     color: $text-dark;
+//     background-color: #fff;
+//     @include transition;
+
+//     &::placeholder { color: #cbd5e1; }
+
+//     &:focus {
+//       outline: none;
+//       border-color: $primary-color;
+//       box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+//     }
+
+//     &.ng-invalid.ng-touched {
+//       border-color: $danger-color;
+//       background-color: #fef2f2;
+//     }
+//   }
+
+//   .error {
+//     color: $danger-color;
+//     font-size: 0.8rem;
+//     margin-top: 2px;
+//   }
+  
+//   .hint {
+//     color: $text-light;
+//     font-size: 0.8rem;
+//   }
+// }
+
+// // Actions
+// .form-actions {
+//   display: flex;
+//   justify-content: flex-end;
+//   gap: 1rem;
+//   border-top: 1px solid $border-color;
+//   padding-top: 1.5rem;
+
+//   button {
+//     padding: 0.75rem 1.5rem;
+//     border-radius: 8px;
+//     font-weight: 600;
+//     cursor: pointer;
+//     font-size: 0.95rem;
+//     @include transition;
+//   }
+
+//   .btn-cancel {
+//     background-color: white;
+//     border: 1px solid $border-color;
+//     color: $text-light;
+
+//     &:hover {
+//       background-color: $bg-color;
+//       color: $text-dark;
+//     }
+//   }
+
+//   .btn-submit {
+//     background-color: $primary-color;
+//     color: white;
+//     border: none;
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     @include card-shadow;
+
+//     &:hover {
+//       background-color: $primary-hover;
+//       transform: translateY(-1px);
+//     }
+
+//     &:disabled {
+//       background-color: #94a3b8;
+//       cursor: not-allowed;
+//       transform: none;
+//       box-shadow: none;
+//     }
+//   }
+// }
+
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond de page (Dark Navy)
+$bg-card: #1e293b;       // Fond de la carte (Slate)
+$input-bg: #0f172a;      // Fond des inputs (Plus sombre que la carte)
+$text-main: #f8fafc;     // Texte principal (Blanc)
+$text-muted: #94a3b8;    // Texte secondaire (Gris)
+$primary: #3b82f6;       // Bleu Néon
+$danger: #ef4444;        // Rouge
+$border: #334155;        // Bordures sombres
+
+// --- MIXINS ---
+@mixin transition {
+  transition: all 0.2s ease-in-out;
+}
+
+// --- CONTAINER GLOBAL ---
+.form-container {
+  padding-inline: 2rem;
+  background-color: $bg-body;
+//   min-height: 30vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $text-main;
+}
+
+// --- HEADER ---
+.form-header {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    color: $text-main;
+    font-weight: 700;
+    margin: 0;
+    
+    i { 
+      color: $primary; 
+      font-size: 1.8rem;
+      text-shadow: 0 0 10px rgba($primary, 0.4); // Petit effet glow
+    }
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-muted;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    @include transition;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: $text-main;
+      border-color: $text-muted;
+    }
+  }
+}
+
+// --- CARTE FORMULAIRE ---
+.card {
+  width: 100%;
+  max-width: 800px;
+  background: $bg-card;
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid $border;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); // Ombre profonde
+}
+
+// --- ALERTES ---
+.alert-error {
+  background-color: rgba($danger, 0.1); // Fond rouge transparent
+  border: 1px solid rgba($danger, 0.2);
+  color: $danger;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  
+  i { font-size: 1.4rem; }
+}
+
+// --- GRILLE ---
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- CHAMPS (INPUTS) ---
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  &.full-width {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 2px;
+  }
+
+  input {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid $border;
+    background-color: $input-bg; // Fond sombre pour l'input
+    font-size: 1rem;
+    color: $text-main;
+    outline: none;
+    @include transition;
+
+    &::placeholder { color: rgba($text-muted, 0.5); }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.15); // Glow bleu au focus
+      background-color: lighten($input-bg, 2%);
+    }
+
+    // Erreur visuelle
+    &.ng-invalid.ng-touched {
+      border-color: $danger;
+      &:focus { box-shadow: 0 0 0 3px rgba($danger, 0.15); }
+    }
+  }
+
+  .error {
+    color: $danger;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    &::before { content: '•'; } // Petite puce
+  }
+  
+  .hint {
+    color: darken($text-muted, 10%);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+}
+
+// --- BOUTONS ACTIONS ---
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid $border;
+  padding-top: 2rem;
+  margin-top: 1rem;
+
+  button {
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    @include transition;
+  }
+
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-muted;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: $text-main;
+      border-color: $text-muted;
+    }
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, $primary, darken($primary, 10%)); // Dégradé subtil
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba($primary, 0.3); // Ombre lumineuse
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary, 0.5);
+    }
+
+    &:disabled {
+      background: $border;
+      color: $text-muted;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    i { font-size: 1.2rem; }
+  }
+}

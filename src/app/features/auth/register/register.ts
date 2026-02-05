@@ -34,7 +34,6 @@ export class Register {
 
     this.auth.register(this.form.value).subscribe({
       next: () => {
-        // ✅ Success: كيطلع فالوسط ولكن كيتسد دغيا (1.5s)
         Swal.fire({
           icon: 'success',
           title: 'Compte créé avec succès !',
@@ -43,26 +42,25 @@ export class Register {
           timer: 1500,
           timerProgressBar: true,
           background: '#ffffff',
-          iconColor: '#10b981', // أخضر ناصح
+          iconColor: '#10b981',
         }).then(() => {
           this.router.navigate(['/login']);
         });
       },
       error: (err) => {
-        // ❌ Error: كيطلع Toast الفوق عليمن (أنيق جداً)
         Swal.fire({
-          toast: true, // ✅ وضع الـ Toast
-          position: 'top-end', // ✅ الفوق عليمن
+          toast: true,
+          position: 'top-end',
           icon: 'error',
           title: "Échec de l'inscription",
           text: err?.error?.message || 'Veuillez vérifier vos informations',
-          showConfirmButton: false, // 🚫 بلا بوطون
-          timer: 3000, // ⏳ كيبقى 3 ثواني
+          showConfirmButton: false, 
+          timer: 3000,
           timerProgressBar: true,
-          background: '#fff', // خلفية بيضاء
-          iconColor: '#ef4444', // أيقونة حمراء
+          background: '#fff', 
+          iconColor: '#ef4444', 
           customClass: {
-            popup: 'toast-popup', // كلاس باش نزيدو ليه Shadow
+            popup: 'toast-popup',
           },
         });
       },

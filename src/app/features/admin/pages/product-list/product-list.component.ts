@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { ProductService, Product } from '../../../../api/product.service'; // تأكد من المسار
-import { InventoryService, InventoryMovementRequest } from '../../../../api/inventory.service'; // ✅ Import
-import Swal from 'sweetalert2'; // ✅ Import
+import { ProductService, Product } from '../../../../api/product.service';
+import { InventoryService, InventoryMovementRequest } from '../../../../api/inventory.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-product-list',
@@ -18,7 +18,7 @@ export class ProductListComponent implements OnInit {
 
   constructor(
     private productService: ProductService,
-    private inventoryService: InventoryService // ✅ حقن السرفيس
+    private inventoryService: InventoryService
   ) {}
 
   ngOnInit() {
@@ -28,73 +28,142 @@ export class ProductListComponent implements OnInit {
   loadProducts() {
     this.isLoading = true;
     this.productService.getActiveProducts().subscribe({
-      next: (data : any) => {
+      next: (data: any) => {
         this.products = data;
         this.isLoading = false;
       },
-      error: (err : any) => {
+      error: (err: any) => {
         console.error('Erreur:', err);
         this.isLoading = false;
       }
     });
   }
 
+  // ✅ MODIFICATION : Remplacement de confirm() par Swal Dark
   deleteProduct(id: number) {
-    if(confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
-      this.productService.deleteProduct(id).subscribe({
-        next: () => {
-          this.products = this.products.filter(p => p.id !== id);
-        },
-        error: (err : any) => Swal.fire('Erreur', 'Impossible de supprimer', 'error')
-      });
-    }
+    Swal.fire({
+      title: 'Êtes-vous sûr ?',
+      text: "Cette action est irréversible.",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444', // Rouge
+      cancelButtonColor: '#334155', // Gris foncé
+      confirmButtonText: 'Oui, supprimer',
+      cancelButtonText: 'Annuler',
+      background: '#1e293b', // Fond Sombre
+      color: '#f8fafc' // Texte Blanc
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.productService.deleteProduct(id).subscribe({
+          next: () => {
+            this.products = this.products.filter(p => p.id !== id);
+            Swal.fire({
+              title: 'Supprimé !',
+              text: 'Le produit a été supprimé.',
+              icon: 'success',
+              background: '#1e293b',
+              color: '#f8fafc',
+              confirmButtonColor: '#3b82f6'
+            });
+          },
+          error: () => Swal.fire({
+            title: 'Erreur',
+            text: 'Impossible de supprimer',
+            icon: 'error',
+            background: '#1e293b',
+            color: '#f8fafc'
+          })
+        });
+      }
+    });
   }
 
   toggleStatus(product: Product) {
     if (!product.id) return;
+
     this.productService.toggleProductStatus(product.id).subscribe({
-      next: () => product.active = !product.active,
-      error: () => Swal.fire('Erreur', 'Impossible de changer le statut', 'error')
+      next: (res) => {
+        product.active = !product.active;
+
+        const Toast = Swal.mixin({
+          toast: true,
+          position: 'top-end',
+          showConfirmButton: false,
+          timer: 3000,
+          background: '#1e293b',
+          color: '#f8fafc'     
+        });
+        
+        Toast.fire({
+          icon: 'success',
+          title: product.active ? 'Produit activé' : 'Produit désactivé'
+        });
+      },
+      error: (err: any) => {
+        console.error(err);
+
+        let backendMessage = "Impossible de modifier le statut.";
+        
+        if (err.error) {
+          if (err.error.message) {
+            backendMessage = err.error.message;
+          } 
+          else if (typeof err.error === 'string') {
+            backendMessage = err.error;
+          }
+        }
+
+        Swal.fire({
+          title: 'Action Bloquée',
+          text: backendMessage, 
+          icon: 'warning',     
+          background: '#1e293b',
+          color: '#f8fafc',
+          confirmButtonColor: '#3b82f6',
+          confirmButtonText: 'D\'accord'
+        });
+      }
     });
   }
 
-  // ==========================================
-  // 🔥 منطق إدارة المخزون (الجديد)
-  // ==========================================
   openStockModal(product: Product) {
     Swal.fire({
-      title: `Gestion Stock: ${product.name}`,
+      title: `Gestion Stock : ${product.name}`,
+      background: '#1e293b',
+      color: '#f8fafc',
       html: `
-        <div style="text-align: left; font-size: 14px;">
-          <label style="font-weight:600">Type de Mouvement</label>
-          <select id="swal-type" class="swal2-input" style="width: 100%; margin: 5px 0 15px 0;">
+        <div class="swal-custom-content">
+          <label class="dark-label">Type de Mouvement</label>
+          <select id="swal-type" class="swal2-input dark-input">
             <option value="INBOUND">📥 Entrée (Achat)</option>
             <option value="OUTBOUND">📤 Sortie (Vente/Perte)</option>
             <option value="ADJUSTMENT">🔧 Ajustement (Correction)</option>
           </select>
           
-          <label style="font-weight:600">Quantité</label>
-          <input id="swal-qty" type="number" class="swal2-input" placeholder="0" min="1" style="width: 100%; margin: 5px 0 15px 0;">
+          <label class="dark-label">Quantité</label>
+          <input id="swal-qty" type="number" class="swal2-input dark-input" placeholder="0" min="1">
           
-          <label style="font-weight:600">Référence / Document</label>
-          <input id="swal-ref" type="text" class="swal2-input" placeholder="ex: BL-2026-001" style="width: 100%; margin: 5px 0 0 0;">
+          <label class="dark-label">Référence / Document</label>
+          <input id="swal-ref" type="text" class="swal2-input dark-input" placeholder="ex: BL-2026-001">
         </div>
       `,
       showCancelButton: true,
       confirmButtonText: 'Enregistrer',
       cancelButtonText: 'Annuler',
-      confirmButtonColor: '#2563eb', // الأزرق الأساسي
+      confirmButtonColor: '#3b82f6', 
+      cancelButtonColor: '#334155',
+      
       preConfirm: () => {
         const type = (document.getElementById('swal-type') as HTMLInputElement).value;
         const quantity = (document.getElementById('swal-qty') as HTMLInputElement).value;
         const referenceDoc = (document.getElementById('swal-ref') as HTMLInputElement).value;
 
         if (!quantity || Number(quantity) <= 0) {
-          Swal.showValidationMessage('Veuillez entrer une quantité valide (> 0)');
+          Swal.showValidationMessage('Quantité invalide');
           return false;
         }
         if (!referenceDoc) {
-          Swal.showValidationMessage('La référence est obligatoire');
+          Swal.showValidationMessage('Référence obligatoire');
           return false;
         }
         return { type, quantity: Number(quantity), referenceDoc };
@@ -111,25 +180,33 @@ export class ProductListComponent implements OnInit {
 
     const payload: InventoryMovementRequest = {
       idProduc: productId,
-      idWarehouse: 1, // ⚠️ هام: تأكد أن لديك Warehouse ID = 1 في الداتابيز
+      idWarehouse: 1,
       quantity: data.quantity,
       referenceDoc: data.referenceDoc,
       type: data.type
     };
 
     this.inventoryService.createMovement(payload).subscribe({
-      next: (res : any) => {
+      next: (res: any) => {
         Swal.fire({
           icon: 'success',
           title: 'Stock mis à jour !',
-          text: `Nouveau stock total: ${res.quantityOnHand}`, // يعرض الكمية الجديدة من الرد
-          timer: 2500
+          text: `Nouveau stock : ${res.quantityOnHand}`,
+          timer: 2500,
+          background: '#1e293b',
+          color: '#f8fafc',
+          confirmButtonColor: '#3b82f6'
         });
       },
-      error: (err : any) => {
-        console.error(err);
-        const errorMsg = err.error?.message || 'Erreur lors de la mise à jour du stock';
-        Swal.fire('Erreur', errorMsg, 'error');
+      error: (err: any) => {
+        const errorMsg = err.error?.message || 'Erreur inconnue';
+        Swal.fire({
+          icon: 'error',
+          title: 'Erreur',
+          text: errorMsg,
+          background: '#1e293b',
+          color: '#f8fafc'
+        });
       }
     });
   }

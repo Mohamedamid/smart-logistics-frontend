@@ -1,0 +1,150 @@
+<!-- <div class="page-container">
+  <div class="page-header">
+    <div class="header-title">
+      <h2>👥 Gestion des Utilisateurs</h2>
+      <p>Gérez les accès et les rôles ({{ users.length }} utilisateurs)</p>
+    </div>
+    <button class="btn-primary" routerLink="/admin/users/add">
+      <i class="bx bx-plus"></i> Nouvel Utilisateur
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <i class="bx bx-loader-alt bx-spin"></i> Chargement...
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>
+            <span class="id-badge">#{{ user.id }}</span>
+          </td>
+
+          <td style="font-weight: 500">{{ user.email }}</td>
+
+          <td>
+            <span
+              class="badge role"
+              [class.admin]="user.roles?.[0] === 'ADMIN'"
+              [class.manager]="user.roles?.[0] === 'WAREHOUSE_MANAGER'"
+              [class.client]="user.roles?.[0] === 'CLIENT'"
+            >
+              {{ user.roles?.[0] || 'N/A' }}
+            </span>
+          </td>
+
+          <td>
+            <span
+              class="badge status"
+              [class.active]="user.active"
+              [class.inactive]="!user.active"
+              style="cursor: pointer"
+              (click)="toggleStatus(user)"
+            >
+              {{ user.active ? 'Actif' : 'Inactif' }}
+            </span>
+          </td>
+
+          <td class="actions text-right">
+            <button class="btn-icon edit" [routerLink]="['/admin/users/edit', user.id]">
+              <i class="bx bx-edit"></i>
+            </button>
+
+            <button class="btn-icon delete" (click)="deleteUser(user.id!)">
+              <i class="bx bx-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="users.length === 0" class="empty-state">
+      <i class="bx bx-user-x"></i>
+      <p>Aucun utilisateur trouvé.</p>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="page-container">
+  
+  <div class="page-header">
+    <div class="header-title">
+      <h2>👥 Gestion des Utilisateurs</h2>
+      <p>Gérez les accès et les rôles ({{ users.length }} utilisateurs)</p>
+    </div>
+    <button class="btn-primary" routerLink="/admin/users/add">
+      <i class="bx bx-plus"></i> Nouvel Utilisateur
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <i class="bx bx-loader-alt bx-spin"></i> Chargement...
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          
+          <td><span class="id-badge">#{{ user.id }}</span></td>
+
+          <td style="font-weight: 500">{{ user.email }}</td>
+
+          <td>
+            <span class="badge role"
+              [class.admin]="user.roles?.[0] === 'ADMIN'"
+              [class.manager]="user.roles?.[0] === 'WAREHOUSE_MANAGER'"
+              [class.client]="user.roles?.[0] === 'CLIENT'">
+              {{ user.roles?.[0] || 'N/A' }}
+            </span>
+          </td>
+
+          <td>
+            <span class="badge status"
+              [class.active]="user.active"
+              [class.inactive]="!user.active"
+              (click)="toggleStatus(user)"
+              title="Cliquer pour changer le statut">
+              {{ user.active ? 'Actif' : 'Inactif' }}
+            </span>
+          </td>
+
+          <td class="actions text-right">
+            <button class="btn-icon edit" [routerLink]="['/admin/users/edit', user.id]">
+              <i class="bx bx-edit"></i>
+            </button>
+
+            <button class="btn-icon delete" (click)="deleteUser(user.id!)">
+              <i class="bx bx-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="users.length === 0" class="empty-state">
+      <i class="bx bx-user-x"></i>
+      <p>Aucun utilisateur trouvé.</p>
+    </div>
+  </div>
+</div>

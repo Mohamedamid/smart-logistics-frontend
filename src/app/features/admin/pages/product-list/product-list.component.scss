@@ -1,82 +1,431 @@
-$primary: #2563eb;
-$orange: #f97316; // لون زر المخزون
-$bg-white: #ffffff;
-$text-dark: #1e293b;
-$text-light: #64748b;
-$border: #e2e8f0;
+// $primary: #2563eb;
+// $orange: #f97316; // لون زر المخزون
+// $bg-white: #ffffff;
+// $text-dark: #1e293b;
+// $text-light: #64748b;
+// $border: #e2e8f0;
 
-.page-container {
-  padding: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
+// .page-container {
+//   padding: 24px;
+//   max-width: 1400px;
+//   margin: 0 auto;
+// }
+
+// .page-header {
+//   display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+  
+//   .header-title {
+//     h2 { font-size: 24px; color: $text-dark; margin-bottom: 4px; }
+//     p { color: $text-light; font-size: 14px; margin: 0; }
+//   }
+
+//   .btn-primary {
+//     background: $primary; color: white; border: none; padding: 12px 20px;
+//     border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500;
+//     transition: 0.2s;
+//     i { font-size: 20px; }
+//     &:hover { background: darken($primary, 8%); }
+//   }
+// }
+
+// .loading-state {
+//   text-align: center; padding: 40px; font-size: 16px; color: $text-light;
+//   i { font-size: 24px; margin-right: 8px; }
+// }
+
+// .table-container {
+//   background: $bg-white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden;
+  
+//   table {
+//     width: 100%; border-collapse: collapse;
+//     th { text-align: left; padding: 16px; background: #f8fafc; color: $text-light; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+//     td { padding: 16px; border-top: 1px solid #f1f5f9; color: $text-dark; vertical-align: middle; }
+//     .text-right { text-align: right; }
+//     .sku { font-family: monospace; color: $text-light; font-size: 13px; }
+//     .price { font-family: monospace; font-weight: 600; }
+
+//     .badge {
+//       padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block;
+//       &.category { background: #f1f5f9; color: $text-dark; }
+//       &.status { 
+//         background: #fee2e2; color: #dc2626; cursor: pointer; user-select: none;
+//         &.active { background: #dcfce7; color: #16a34a; }
+//         &:hover { opacity: 0.8; }
+//       }
+//     }
+
+//     .actions {
+//       display: flex; gap: 8px; justify-content: flex-end;
+//       .btn-icon {
+//         width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s;
+        
+//         &.edit { background: #eff6ff; color: $primary; &:hover { background: #dbeafe; } }
+//         &.delete { background: #fef2f2; color: #ef4444; &:hover { background: #fee2e2; } }
+        
+//         // ✅ ستايل زر الستوك
+//         &.stock { 
+//             background: #fff7ed; 
+//             color: $orange; 
+//             &:hover { background: #ffedd5; } 
+//         }
+
+//         i { font-size: 18px; }
+//       }
+//     }
+//   }
+  
+//   .empty-state {
+//     padding: 60px; text-align: center; color: $text-light;
+//     i { font-size: 48px; margin-bottom: 10px; display: block; color: #cbd5e1; }
+//     p { font-size: 16px; }
+//   }
+// }
+
+// --- VARIABLES DARK MODE ---
+$bg-body: #0f172a;       // Fond de page (Dark Navy)
+$bg-card: #1e293b;       // Fond de la carte (Slate)
+$text-main: #f8fafc;     // Texte principal (Blanc)
+$text-muted: #94a3b8;    // Texte secondaire (Gris)
+$primary: #3b82f6;       // Bleu Néon
+$success: #10b981;       // Vert (Actif)
+$danger: #ef4444;        // Rouge (Delete/Inactif)
+$orange: #f97316;        // Orange (Stock)
+$border: #334155;        // Bordures sombres
+
+// --- MIXINS ---
+@mixin transition {
+  transition: all 0.2s ease-in-out;
 }
 
+// --- CONTAINER GLOBAL ---
+.page-container {
+  padding-inline: 2rem;
+  background-color: $bg-body;
+  // min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: $text-main;
+}
+
+// --- HEADER ---
 .page-header {
-  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
-  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
   .header-title {
-    h2 { font-size: 24px; color: $text-dark; margin-bottom: 4px; }
-    p { color: $text-light; font-size: 14px; margin: 0; }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-main;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    p {
+      color: $text-muted;
+      margin: 0;
+      font-size: 0.9rem;
+    }
   }
 
   .btn-primary {
-    background: $primary; color: white; border: none; padding: 12px 20px;
-    border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500;
-    transition: 0.2s;
-    i { font-size: 20px; }
-    &:hover { background: darken($primary, 8%); }
+    background: linear-gradient(135deg, $primary, darken($primary, 10%));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba($primary, 0.3); // Effet Glow
+    @include transition;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary, 0.5);
+    }
+
+    i { font-size: 1.2rem; }
   }
 }
 
-.loading-state {
-  text-align: center; padding: 40px; font-size: 16px; color: $text-light;
-  i { font-size: 24px; margin-right: 8px; }
-}
-
+// --- TABLEAU DARK ---
 .table-container {
-  background: $bg-white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden;
-  
-  table {
-    width: 100%; border-collapse: collapse;
-    th { text-align: left; padding: 16px; background: #f8fafc; color: $text-light; font-size: 12px; font-weight: 600; text-transform: uppercase; }
-    td { padding: 16px; border-top: 1px solid #f1f5f9; color: $text-dark; vertical-align: middle; }
-    .text-right { text-align: right; }
-    .sku { font-family: monospace; color: $text-light; font-size: 13px; }
-    .price { font-family: monospace; font-weight: 600; }
+  background: $bg-card;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid $border;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
 
-    .badge {
-      padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block;
-      &.category { background: #f1f5f9; color: $text-dark; }
-      &.status { 
-        background: #fee2e2; color: #dc2626; cursor: pointer; user-select: none;
-        &.active { background: #dcfce7; color: #16a34a; }
-        &:hover { opacity: 0.8; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+
+    thead {
+      background-color: rgba(0, 0, 0, 0.2);
+      th {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        color: $text-muted;
+        border-bottom: 1px solid $border;
+        text-align: center;
       }
     }
 
-    .actions {
-      display: flex; gap: 8px; justify-content: flex-end;
-      .btn-icon {
-        width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s;
+    tbody {
+      tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        @include transition;
+
+        &:last-child { border-bottom: none; }
         
-        &.edit { background: #eff6ff; color: $primary; &:hover { background: #dbeafe; } }
-        &.delete { background: #fef2f2; color: #ef4444; &:hover { background: #fee2e2; } }
-        
-        // ✅ ستايل زر الستوك
-        &.stock { 
-            background: #fff7ed; 
-            color: $orange; 
-            &:hover { background: #ffedd5; } 
+        &:hover { 
+          background-color: rgba(255, 255, 255, 0.02); 
         }
 
-        i { font-size: 18px; }
+        td {
+          padding: 1rem 1.5rem;
+          color: $text-main;
+          vertical-align: middle;
+          font-size: 0.95rem;
+
+          // SKU (Code produit)
+          &.sku { 
+            font-family: monospace; 
+            color: $text-muted; 
+            font-size: 0.85rem; 
+          }
+
+          // Prix
+          &.price {
+            font-weight: 700;
+            color: $success;
+            font-family: 'Segoe UI', sans-serif;
+          }
+
+          // --- BADGES ---
+          .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+            // Catégorie (Gris Neutre)
+            &.category {
+              background: rgba(255, 255, 255, 0.05);
+              color: $text-muted;
+              border: 1px solid $border;
+            }
+
+            // Statut (Actif/Inactif)
+            &.status {
+              cursor: pointer;
+              @include transition;
+              &:hover { filter: brightness(1.2); }
+
+              &.active {
+                background: rgba($success, 0.15);
+                color: $success;
+                border-color: rgba($success, 0.2);
+              }
+              
+              // Inactif (Rouge)
+              &:not(.active) {
+                background: rgba($danger, 0.15);
+                color: $danger;
+                border-color: rgba($danger, 0.2);
+                opacity: 0.8;
+              }
+            }
+          }
+        }
       }
     }
   }
+}
+
+// --- ACTIONS ---
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  .btn-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    @include transition;
+
+    // Bouton Stock (Orange)
+    &.stock {
+      color: $orange;
+      &:hover { background: rgba($orange, 0.15); }
+    }
+
+    // Bouton Edit (Bleu)
+    &.edit {
+      color: $primary;
+      &:hover { background: rgba($primary, 0.15); }
+    }
+
+    // Bouton Delete (Rouge)
+    &.delete {
+      color: $danger;
+      &:hover { background: rgba($danger, 0.15); }
+    }
+
+    i { font-size: 1.2rem; }
+  }
+}
+
+.text-right { text-align: right; }
+
+// --- EMPTY & LOADING ---
+.loading-state, .empty-state {
+  padding: 5rem;
+  text-align: center;
+  color: $text-muted;
   
-  .empty-state {
-    padding: 60px; text-align: center; color: $text-light;
-    i { font-size: 48px; margin-bottom: 10px; display: block; color: #cbd5e1; }
-    p { font-size: 16px; }
+  i { 
+    font-size: 3rem; 
+    margin-bottom: 1rem; 
+    display: block; 
+    color: rgba($text-muted, 0.3); 
+  }
+  p { font-size: 1rem; font-weight: 500; }
+}
+
+.loading-state i { color: $primary; opacity: 1; }
+
+::ng-deep {
+  // Le Container Principal (Fond de la modal)
+  .swal2-popup {
+    background-color: $bg-card !important; // #1e293b
+    border: 1px solid $border;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  // Le Titre
+  .swal2-title {
+    color: $text-main !important;
+    font-family: 'Segoe UI', sans-serif !important;
+    font-size: 1.5rem !important;
+  }
+
+  // Le Texte / Contenu
+  .swal2-html-container {
+    color: $text-muted !important;
+  }
+
+  // --- INPUTS CUSTOMISÉS DANS LA MODAL ---
+  .swal-custom-content {
+    text-align: left;
+    margin-top: 1rem;
+
+    .dark-label {
+      display: block;
+      color: $text-muted;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    // Les champs (Input & Select)
+    .dark-input {
+      background-color: #0f172a !important; // Fond très sombre
+      border: 1px solid $border !important;
+      color: $text-main !important;
+      border-radius: 8px !important;
+      font-size: 1rem !important;
+      padding: 0.8rem 1rem !important;
+      box-shadow: none !important;
+      transition: 0.2s;
+      width: 100% !important;
+      box-sizing: border-box; // Important pour ne pas dépasser
+      margin: 0 !important; // Reset margin swal
+
+      &:focus {
+        border-color: $primary !important;
+        box-shadow: 0 0 0 3px rgba($primary, 0.2) !important;
+        outline: none;
+      }
+      
+      // Placeholder
+      &::placeholder { color: rgba($text-muted, 0.5); }
+    }
+    
+    // Fix pour le select
+    select.dark-input {
+        appearance: none; // Pour garder le style dark sur le select
+        option { background-color: $bg-card; }
+    }
+  }
+
+  // --- BOUTONS ---
+  .swal2-actions {
+    margin-top: 2rem !important;
+    gap: 1rem;
+  }
+
+  // Bouton Confirmer (Bleu ou Rouge selon contexte)
+  .swal2-confirm {
+    border-radius: 8px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+    
+    &:focus { box-shadow: none !important; }
+  }
+
+  // Bouton Annuler (Gris)
+  .swal2-cancel {
+    background-color: transparent !important;
+    border: 1px solid $border !important;
+    color: $text-muted !important;
+    border-radius: 8px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05) !important;
+      color: $text-main !important;
+    }
+  }
+  
+  // Message de validation (Erreur)
+  .swal2-validation-message {
+      background: rgba($danger, 0.1) !important;
+      color: $danger !important;
+      border: 1px solid rgba($danger, 0.2) !important;
+      font-size: 0.9rem !important;
+      border-radius: 8px;
   }
 }

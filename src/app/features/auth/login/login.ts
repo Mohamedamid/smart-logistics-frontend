@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Router, RouterModule } from '@angular/router';
-import Swal from 'sweetalert2'; // ✅ Import ضروري
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-login',

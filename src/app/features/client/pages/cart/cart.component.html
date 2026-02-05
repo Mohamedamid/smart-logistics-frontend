@@ -1,0 +1,70 @@
+<div class="cart-wrapper">
+
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="!isLoading && (!cart || cart.items.length === 0)" class="empty-cart">
+    <div class="icon-box">
+      <i class='bx bx-basket'></i>
+    </div>
+    <h3>Votre panier est vide</h3>
+    <p>Découvrez nos nouveautés et commencez votre shopping.</p>
+    <a routerLink="/client/catalog" class="btn-shop">Découvrir le catalogue</a>
+  </div>
+
+  <div *ngIf="!isLoading && cart && cart.items.length > 0" class="cart-grid">
+    
+    <div class="products-column">
+      <div class="product-card" *ngFor="let item of cart.items">
+        
+        <div class="product-image">
+          <img [src]="item.imageUrl" [alt]="item.productName">
+        </div>
+
+        <div class="product-info">
+          <div class="info-header">
+            <h3>{{ item.productName }}</h3>
+            <span class="sku">REF: {{ item.productSku }}</span>
+          </div>
+          
+          <div class="info-footer">
+            <span class="qty-label">Qté: <strong>{{ item.quantity }}</strong></span>
+            <span class="price">{{ item.totalLinePrice | number:'1.2-2' }} DH</span>
+          </div>
+        </div>
+
+        <button class="btn-delete" (click)="removeItem(item)" title="Retirer">
+          <i class='bx bx-trash-alt'></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="summary-column">
+      <div class="summary-card">
+        <h3>Résumé</h3>
+        
+        <div class="summary-row">
+          <span>Sous-total</span>
+          <span class="amount">{{ cart.totalPrice | number:'1.2-2' }} DH</span>
+        </div>
+        <div class="summary-row">
+          <span>Livraison</span>
+          <span class="free-badge">Gratuite</span>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="summary-total">
+          <span>Total</span>
+          <span>{{ cart.totalPrice | number:'1.2-2' }} DH</span>
+        </div>
+
+        <button class="btn-checkout">
+          Commander <i class='bx bx-right-arrow-alt'></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

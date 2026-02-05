@@ -1,53 +1,200 @@
-.sidebar-content {
-  padding: 20px;
-  color: white;
-  height: 100%;
+// .sidebar-content {
+//   // --- FIXATION DE LA SIDEBAR ---
+//   position: fixed;    // Fixe l'élément par rapport à la fenêtre
+//   top: 0;
+//   left: 0;
+//   width: 260px;       // Largeur fixe nécessaire (ajuste selon ton besoin)
+//   height: 100vh;      // Toute la hauteur de l'écran
+//   overflow-y: auto;   // Permet de scroller DANS la sidebar si le menu est trop long
+//   z-index: 1000;      // S'assure qu'elle est au-dessus du reste
+//   background-color: #111827; // Ajoute une couleur de fond (exemple sombre)
   
+//   // --- MISE EN PAGE INTERNE ---
+//   padding: 20px;
+//   color: white;
+//   display: flex;          // Active Flexbox
+//   flex-direction: column; // Organisation verticale
+
+//   .logo {
+//     font-size: 1.4rem;
+//     font-weight: bold;
+//     margin-bottom: 40px;
+//     display: flex;
+//     align-items: center;
+//     gap: 10px;
+//     i { color: #3b82f6; }
+//   }
+
+//   .menu {
+//     list-style: none;
+//     flex-grow: 1; // Le menu prendra tout l'espace disponible pour pousser le logout en bas
+
+//     li {
+//       padding: 12px;
+//       margin-bottom: 5px;
+//       cursor: pointer;
+//       border-radius: 8px;
+//       display: flex;
+//       align-items: center;
+//       gap: 10px;
+//       color: #94a3b8;
+//       transition: 0.3s;
+//       text-decoration: none; // Important pour les liens
+
+//       &:hover, &.active {
+//         background: rgba(255, 255, 255, 0.1);
+//         color: white;
+//       }
+//     }
+//   }
+  
+//   .logout-section {
+//     margin-top: auto; // Pousse le bouton tout en bas de la sidebar
+//     padding-top: 20px;
+//     border-top: 1px solid rgba(255,255,255,0.1); // Petite séparation visuelle
+
+//     button {
+//       background: none;
+//       border: 1px solid #ef4444;
+//       color: #ef4444;
+//       padding: 10px;
+//       width: 100%;
+//       border-radius: 6px;
+//       cursor: pointer;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       gap: 10px;
+//       transition: 0.2s;
+      
+//       &:hover { background: #ef4444; color: white; }
+//     }
+//   }
+// }
+
+// --- VARIABLES (Pour la cohérence) ---
+$bg-sidebar: #1e293b;    // Fond Slate
+$text-main: #f8fafc;     // Blanc
+$text-muted: #94a3b8;    // Gris bleuté
+$primary: #3b82f6;       // Bleu Néon
+$danger: #ef4444;        // Rouge
+$hover-bg: rgba(255, 255, 255, 0.05); // Effet verre subtil
+
+.sidebar-content {
+  // --- LAYOUT ---
+  // Note: On enlève 'position: fixed' car c'est géré par le admin-layout flexbox
+  width: 100%; 
+  height: 100vh; 
+  background-color: $bg-sidebar;
+  
+  // Organisation Flex
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  
+  // Scroll si l'écran est petit
+  overflow-y: auto;
+  position: fixed;    // Fixe l'élément par rapport à la fenêtre
+  top: 0;
+  left: 0;
+  width: 260px;       // Largeur fixe nécessaire (ajuste selon ton besoin)
+  z-index: 1000; 
+
+  // --- LOGO ---
   .logo {
-    font-size: 1.4rem;
-    font-weight: bold;
+    font-size: 1.5rem;
+    font-weight: 800; // Plus gras
     margin-bottom: 40px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    i { color: #3b82f6; }
+    gap: 12px;
+    color: $text-main;
+    letter-spacing: -0.5px;
+
+    i { 
+      color: $primary; 
+      font-size: 1.8rem;
+      // Petit effet de lueur (Glow) sur le logo
+      text-shadow: 0 0 15px rgba($primary, 0.4);
+    }
   }
 
+  // --- MENU ---
   .menu {
     list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+
     li {
-      padding: 12px;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
+      padding: 12px 16px;
+      border-radius: 12px; // Coins plus arrondis
       cursor: pointer;
-      border-radius: 8px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #94a3b8;
-      transition: 0.3s;
+      gap: 12px;
+      
+      // Style par défaut (Gris)
+      color: $text-muted;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: 1px solid transparent; // Pour éviter le saut quand on ajoute une bordure au hover
+      
+      text-decoration: none;
+      font-size: 0.95rem;
 
-      &:hover, &.active {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
+      i { font-size: 1.3rem; transition: 0.2s; }
+
+      // --- ETAT HOVER ---
+      &:hover {
+        background: $hover-bg;
+        color: $text-main;
+        transform: translateX(5px); // Petite animation vers la droite
+      }
+
+      // --- ETAT ACTIF (Page en cours) ---
+      &.active {
+        background: rgba($primary, 0.1); // Fond bleu très léger
+        color: $primary; // Texte Bleu Néon
+        border-color: rgba($primary, 0.2); // Bordure subtile
+        font-weight: 600;
+        
+        i { 
+          transform: scale(1.1); // Icône grossit un peu
+          text-shadow: 0 0 10px rgba($primary, 0.3); // Lueur
+        }
       }
     }
   }
   
+  // --- LOGOUT ---
   .logout-section {
-    margin-top: 50px;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+
     button {
-      background: none;
-      border: 1px solid #ef4444;
-      color: #ef4444;
-      padding: 10px;
+      background: transparent;
+      border: 1px solid rgba($danger, 0.3);
+      color: $danger;
+      padding: 12px;
       width: 100%;
-      border-radius: 6px;
+      border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      &:hover { background: #ef4444; color: white; }
+      font-weight: 600;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: $danger;
+        color: white;
+        box-shadow: 0 4px 15px rgba($danger, 0.4); // Ombre rouge lumineuse
+        border-color: $danger;
+      }
     }
   }
 }

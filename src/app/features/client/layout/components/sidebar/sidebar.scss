@@ -1,0 +1,123 @@
+// --- VARIABLES ---
+$bg-sidebar: #1e293b;    // Fond Slate
+$text-main: #f8fafc;     // Blanc
+$text-muted: #94a3b8;    // Gris bleuté
+$primary: #3b82f6;       // Bleu Néon
+$danger: #ef4444;        // Rouge
+$hover-bg: rgba(255, 255, 255, 0.05); // Effet verre subtil
+
+.sidebar-content {
+  // --- LAYOUT ---
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  z-index: 1000;
+  
+  background-color: $bg-sidebar;
+  border-right: 1px solid rgba(255, 255, 255, 0.05); // Petite bordure à droite pour séparer du contenu
+  
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow-y: auto;
+
+  // --- LOGO ---
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: $text-main;
+    letter-spacing: -0.5px;
+
+    i { 
+      color: $primary; 
+      font-size: 1.8rem;
+      text-shadow: 0 0 15px rgba($primary, 0.4);
+    }
+  }
+
+  // --- MENU ---
+  .menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+
+    li {
+      margin-bottom: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      // Style par défaut
+      color: $text-muted;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      outline: none; // Enlève le contour bleu au clic
+      
+      text-decoration: none;
+      font-size: 0.95rem;
+
+      i { font-size: 1.3rem; transition: 0.2s; }
+
+      // --- ETAT HOVER ---
+      &:hover {
+        background: $hover-bg;
+        color: $text-main;
+        transform: translateX(5px);
+      }
+
+      // --- ETAT ACTIF (Page en cours) ---
+      &.active {
+        background: rgba($primary, 0.1);
+        color: $primary;
+        border-color: rgba($primary, 0.2);
+        font-weight: 600;
+        
+        i { 
+          transform: scale(1.1);
+          text-shadow: 0 0 10px rgba($primary, 0.3);
+        }
+      }
+    }
+  }
+  
+  // --- LOGOUT ---
+  .logout-section {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    button {
+      background: transparent;
+      border: 1px solid rgba($danger, 0.3);
+      color: $danger;
+      padding: 12px;
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: $danger;
+        color: white;
+        box-shadow: 0 4px 15px rgba($danger, 0.4);
+        border-color: $danger;
+      }
+    }
+  }
+}

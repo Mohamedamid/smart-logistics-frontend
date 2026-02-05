@@ -1,0 +1,43 @@
+// .footer {
+//   text-align: center;
+//   padding: 15px;
+//   color: #999;
+//   font-size: 0.8rem;
+//   margin-top: auto; // باش يهبط لتحت
+// }
+
+// --- VARIABLES (Pour rester cohérent) ---
+$bg-body: #0f172a;       // Le même fond que le Main Content
+$text-muted: #94a3b8;    // Le gris bleuté du thème
+$border-color: #334155;  // La couleur des lignes
+
+.footer {
+  width: 100%;
+  padding: 24px 0; // Un peu plus d'espace
+  text-align: center;
+  
+  // Couleurs Dark Mode
+  background-color: $bg-body;
+  color: $text-muted;
+  
+  // Une ligne fine en haut pour séparer le footer du reste
+  border-top: 1px solid $border-color;
+  
+  // Typographie
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px; // Un petit espacement pour le look "Tech"
+
+  // Important pour qu'il reste en bas si la page est vide
+  margin-top: auto; 
+  
+  p {
+    margin: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
